@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre signature email – Installation</title>
+<!--
+  À PERSONNALISER (3 endroits) :
+  1. La signature : bloc <div id="signature"> plus bas (nom, fonction, téléphone, email, site, adresse).
+  2. Le logo : remplacer le carré "D" par <img src="https://VOTRE-DOMAINE/signatures/logo.png" width="84" height="84" alt="Logo" style="display:block;border:0;">
+  3. Numéro d'aide : 079 348 74 77 (déjà en place).
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f1ea;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2433;font-size:18px;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+  .brand{font-weight:800;letter-spacing:.06em;color:#0c1b33;font-size:15px}
+  .brand-sub{font-size:13px;color:#8a7f6a}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:34px;line-height:1.2;margin:0 0 10px;color:#0c1b33}
+  .lead{font-size:19px;color:#4a5262;margin:0 0 28px}
+  .mobile-warn{display:none;background:#fff4e0;border:2px solid #e8a33d;border-radius:14px;padding:16px 18px;margin-bottom:24px;font-weight:600}
+  .card{background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(12,27,51,.08);padding:28px;margin-bottom:22px}
+  .sig-box{border:2px dashed #d6cdb9;border-radius:12px;padding:22px;background:#fff;overflow-x:auto}
+  .copy-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:20px;padding:22px;font-size:22px;font-weight:700;color:#fff;background:#0c1b33;border:0;border-radius:14px;cursor:pointer;transition:transform .1s,background .2s}
+  .copy-btn:hover{background:#17305a}
+  .copy-btn:active{transform:scale(.98)}
+  .copy-btn.done{background:#1e7d4f}
+  .copy-hint{text-align:center;font-size:15px;color:#6b7280;margin:10px 0 0}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+  .num{width:56px;height:56px;border-radius:50%;background:#c9a96a;color:#0c1b33;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center}
+  .step h2{margin:6px 0 6px;font-size:22px;color:#0c1b33}
+  .step p{margin:0 0 14px;color:#3c4350}
+  kbd{display:inline-block;background:#eef0f4;border:1px solid #cfd4dc;border-bottom-width:3px;border-radius:6px;padding:1px 9px;font-family:inherit;font-weight:700;font-size:16px}
+  /* mini illustrations */
+  .ill{background:#f6f8fc;border:1px solid #e1e5ec;border-radius:12px;padding:16px;font-family:Arial,sans-serif;font-size:15px;color:#202124}
+  .ill .bar{display:flex;justify-content:flex-end;align-items:center;gap:14px;color:#5f6368}
+  .gear{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;outline:3px solid #e8a33d;outline-offset:2px;background:#fff}
+  .pill{display:inline-block;border:1px solid #c4c9d2;border-radius:20px;padding:8px 18px;background:#fff;font-weight:600;color:#1a56c4}
+  .hl{outline:3px solid #e8a33d;outline-offset:3px}
+  .tabs{display:flex;gap:18px;border-bottom:1px solid #dadce0;padding-bottom:8px;margin-bottom:12px;color:#5f6368}
+  .tabs b{color:#c5221f;border-bottom:3px solid #c5221f;padding-bottom:6px}
+  .row{display:flex;gap:16px;align-items:flex-start}
+  .row .lbl{width:110px;font-weight:700;padding-top:6px}
+  .create{display:inline-block;border:1px solid #c4c9d2;border-radius:6px;padding:6px 14px;background:#fff}
+  .editor{flex:1;min-height:70px;border:1px solid #c4c9d2;border-radius:6px;background:#fff;padding:10px;color:#9aa0a6}
+  .select{display:inline-block;border:1px solid #c4c9d2;border-radius:4px;padding:5px 26px 5px 10px;background:#fff;position:relative;margin-left:6px}
+  .select:after{content:"▾";position:absolute;right:8px;color:#5f6368}
+  .save{display:inline-block;background:#1a73e8;color:#fff;border-radius:6px;padding:9px 18px;font-weight:600}
+  .center{text-align:center}
+  .help{background:#0c1b33;color:#fff;border-radius:18px;padding:26px 28px;text-align:center}
+  .help a{color:#c9a96a;font-weight:700;font-size:24px;text-decoration:none}
+  .tick{font-size:22px}
+  footer{text-align:center;font-size:13px;color:#9a917e;margin-top:30px}
+  @media (hover:none) and (pointer:coarse){.mobile-warn{display:block}}
+  @media (max-width:560px){h1{font-size:28px}.card{padding:20px}.step{grid-template-columns:44px 1fr;gap:12px}.num{width:44px;height:44px;font-size:21px}.row{flex-direction:column}.row .lbl{width:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">SITEALPHA</div>
+    <div class="brand-sub">Signature email professionnelle</div>
+  </header>
+
+  <h1>Votre signature est prête.</h1>
+  <p class="lead">L'installation prend 3 minutes. Suivez simplement les étapes ci-dessous, dans l'ordre.</p>
+
+  <div class="mobile-warn">📱 Vous êtes sur téléphone. Ouvrez plutôt ce lien sur votre <u>ordinateur</u> : l'installation se fait dans Gmail sur ordinateur.</div>
+
+  <!-- ÉTAPE 1 : COPIER -->
+  <div class="card">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Copiez votre signature</h2>
+        <p>Cliquez sur le gros bouton bleu foncé. C'est tout.</p>
+      </div>
+    </div>
+
+    <div class="sig-box">
+      <!-- ===== SIGNATURE (à personnaliser) ===== -->
+      <div id="signature">
+        <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;border-collapse:collapse;">
+          <tr>
+            <td style="vertical-align:top;padding-right:22px;width:86px;">
+              <table cellpadding="0" cellspacing="0" border="0"><tr><td width="84" height="84" align="center" valign="middle" style="width:84px;height:84px;background:#0c1b33;border:1px solid #b8975a;text-align:center;vertical-align:middle;font-family:Georgia,'Times New Roman',serif;color:#c9a96a;font-size:34px;">D</td></tr></table>
+            </td>
+            <td style="vertical-align:top;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;color:#0c1b33;">Marc Dupont</div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9a7b45;letter-spacing:2px;text-transform:uppercase;margin:5px 0 3px;font-weight:bold;">Associé gérant</div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#0c1b33;margin-bottom:10px;">Dupont &amp; Associés · Gestion de patrimoine</div>
+              <table cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #c9a96a;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#3c4350;line-height:1.75;">
+                <tr><td style="color:#9a7b45;padding:8px 10px 0 0;font-size:11px;letter-spacing:1px;">TÉL</td><td style="padding-top:8px;">+41 22 310 00 00</td></tr>
+                <tr><td style="color:#9a7b45;padding-right:10px;font-size:11px;letter-spacing:1px;">MAIL</td><td><a href="mailto:m.dupont@dupont-patrimoine.ch" style="color:#3c4350;text-decoration:none;">m.dupont@dupont-patrimoine.ch</a></td></tr>
+                <tr><td style="color:#9a7b45;padding-right:10px;font-size:11px;letter-spacing:1px;">WEB</td><td><a href="https://www.dupont-patrimoine.ch" style="color:#0c1b33;text-decoration:none;">www.dupont-patrimoine.ch</a></td></tr>
+                <tr><td style="color:#9a7b45;padding-right:10px;font-size:11px;letter-spacing:1px;">ADR</td><td>Quai du Mont-Blanc 5, 1201 Genève</td></tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <!-- ===== FIN SIGNATURE ===== -->
+    </div>
+
+    <button class="copy-btn" id="copyBtn" type="button">📋 Copier ma signature</button>
+    <p class="copy-hint" id="copyHint">Le bouton devient vert quand c'est copié.</p>
+  </div>
+
+  <!-- ÉTAPE 2 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>Ouvrez les paramètres de Gmail</h2>
+        <p>Ouvrez Gmail. En haut à droite, cliquez sur la <b>petite roue dentée</b> ⚙️, puis sur <b>« Voir tous les paramètres »</b>.</p>
+        <div class="ill">
+          <div class="bar"><span>?</span><span class="gear">⚙️</span><span>⋮⋮⋮</span></div>
+          <div class="center" style="margin-top:16px"><span class="pill hl">Voir tous les paramètres</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>Trouvez « Signature »</h2>
+        <p>Restez sur l'onglet <b>« Général »</b>. Faites défiler la page vers le bas jusqu'à <b>« Signature »</b>, puis cliquez sur <b>« + Créer »</b>.</p>
+        <div class="ill">
+          <div class="tabs"><b>Général</b><span>Libellés</span><span>Boîte de réception</span></div>
+          <div class="row"><div class="lbl">Signature :</div><div><span style="color:#5f6368">Aucune signature</span><br><br><span class="create hl">+ Créer</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 4 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>Donnez un nom et collez</h2>
+        <p>Écrivez <b>Pro</b> comme nom, puis cliquez sur <b>OK</b>.<br>Cliquez dans le grand cadre blanc et appuyez sur <kbd>Ctrl</kbd> + <kbd>V</kbd> (sur Mac : <kbd>⌘</kbd> + <kbd>V</kbd>).<br>Votre signature apparaît avec le logo.</p>
+        <div class="ill">
+          <div class="row"><div class="lbl">Pro</div><div class="editor hl">Cliquez ici, puis Ctrl + V</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 5 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h2>Choisissez « Pro » partout</h2>
+        <p>Juste en dessous, dans <b>« Signature par défaut »</b>, choisissez <b>Pro</b> dans les deux menus.</p>
+        <div class="ill">
+          <div style="margin-bottom:10px">Nouveaux e-mails <span class="select hl">Pro</span></div>
+          <div>Réponses/transferts <span class="select hl">Pro</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 6 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">6</div>
+      <div>
+        <h2>Enregistrez</h2>
+        <p>Descendez <b>tout en bas</b> de la page et cliquez sur <b>« Enregistrer les modifications »</b>.</p>
+        <div class="ill center"><span class="save hl">Enregistrer les modifications</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 7 -->
+  <div class="card">
+    <div class="step">
+      <div class="num">7</div>
+      <div>
+        <h2>Faites un essai <span class="tick">✅</span></h2>
+        <p>Écrivez un nouvel email : votre signature apparaît toute seule en bas. Envoyez-m'en un pour que je vérifie que tout est parfait.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="help">
+    <div style="font-size:19px;margin-bottom:8px">Vous bloquez à une étape ?</div>
+    <div style="font-size:16px;opacity:.85;margin-bottom:12px">Appelez-moi, on le fait ensemble en 5 minutes.</div>
+    <a href="tel:+41793487477">079 348 74 77</a>
+  </div>
+
+  <footer>SITEALPHA · Clément Roig</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), hint=document.getElementById('copyHint'), sig=document.getElementById('signature');
+  function ok(){btn.classList.add('done');btn.textContent='✅ Signature copiée !';hint.textContent='Passez maintenant à l\'étape 2.';}
+  function fallback(){
+    try{
+      var r=document.createRange();r.selectNodeContents(sig);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      var done=document.execCommand('copy');s.removeAllRanges();
+      if(done){ok();return;}
+    }catch(e){}
+    hint.textContent='Sélectionnez la signature à la souris, puis Ctrl + C.';
+  }
+  btn.addEventListener('click',function(){
+    var html=sig.innerHTML, text=sig.innerText;
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob([html],{type:'text/html'}),
+        'text/plain':new Blob([text],{type:'text/plain'})
+      })]).then(ok,fallback);
+    }else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
