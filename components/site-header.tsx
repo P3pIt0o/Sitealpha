@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 
 const links = [
   { label: 'Services', href: '/#services' },
+  { label: 'Agents IA', href: '/#agents-ia' },
   { label: 'Projets', href: '/#projets' },
   { label: "L'agence", href: '/#agence' },
   { label: 'Blog', href: '/blog' },

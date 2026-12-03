@@ -23,7 +23,7 @@ export type Article = {
   seoTitle: string
   description: string
   keywords: string[]
-  category: 'SEO' | 'Création de site'
+  category: 'SEO' | 'Création de site' | 'Agents IA'
   date: string
   updated: string
   readingMinutes: number
@@ -632,6 +632,269 @@ export const articles: Article[] = [
       {
         q: 'Un site vieillit-il vite ?',
         a: "Le contenu et le design évoluent, mais un site bien construit se met à jour sans être refait entièrement. L'important est de le garder vivant et à jour.",
+      },
+    ],
+  },
+  {
+    slug: 'agent-ia-pme-ce-quil-fait-vraiment',
+    title: "Agent IA pour PME : ce qu'il fait vraiment, et ce qu'il ne fait pas",
+    seoTitle: 'Agent IA pour PME en Suisse romande : usages concrets et limites',
+    description:
+      "Un agent IA peut répondre aux avis, préparer la prospection et proposer des idées. Ce qu'il fait vraiment pour une PME ou un indépendant, ce qu'il ne fait pas, et comment bien démarrer.",
+    keywords: [
+      'agent IA',
+      'agent IA PME',
+      'intelligence artificielle entreprise',
+      'automatisation PME',
+      'assistant IA indépendant',
+      'Suisse romande',
+    ],
+    category: 'Agents IA',
+    date: '2026-12-03',
+    updated: '2026-12-03',
+    readingMinutes: 6,
+    excerpt:
+      "Pas un gadget, pas un robot qui remplace tout : un agent IA bien réglé prend en charge les tâches répétitives qui vous coûtent du temps. Voici à quoi ça ressemble au quotidien.",
+    content: [
+      {
+        type: 'p',
+        text: "On entend parler d'agents IA partout, souvent avec des promesses floues. Pour une PME ou un indépendant, la vraie question est simple : qu'est-ce que ça m'enlève comme travail, concrètement, et qu'est-ce que je garde ?",
+      },
+      { type: 'h2', text: "Un agent, ce n'est pas un chatbot" },
+      {
+        type: 'p',
+        text: "Un chatbot répond à des questions. Un agent IA agit : il lit vos informations, prépare des tâches complètes et vous les présente pour validation. Il connaît votre entreprise (vos prestations, vos prix, votre zone, votre façon d'écrire) parce qu'on la lui a apprise au départ.",
+      },
+      {
+        type: 'p',
+        text: "Vous lui écrivez comme à un collègue : « réponds au dernier avis », « trouve-moi des entreprises à contacter cette semaine ». Il prépare, vous dites oui ou vous corrigez.",
+      },
+      { type: 'h2', text: 'Ce qu’il fait bien' },
+      {
+        type: 'ul',
+        items: [
+          "Répondre aux avis Google avec votre ton, appris sur vos anciennes réponses.",
+          "Préparer la prospection : repérer des entreprises proches et écrire un message adapté à chacune.",
+          'Relancer vos clients pour leur demander un avis, une seule fois et dans les règles.',
+          'Proposer chaque semaine une idée concrète pour développer votre activité.',
+          'Vous envoyer un point court sur ce qui a été fait et ce qui reste à valider.',
+        ],
+      },
+      { type: 'h2', text: 'Ce qu’il ne fait pas' },
+      {
+        type: 'ul',
+        items: [
+          'Il ne remplace pas votre savoir-faire ni votre relation avec vos clients.',
+          'Il ne devine pas : ce que vous ne lui avez pas appris, il ne le sait pas.',
+          "Il ne devrait rien envoyer sans votre accord, en tout cas au début.",
+          "Il ne publie pas partout tout seul : certaines plateformes demandent des autorisations spécifiques avant qu'un outil puisse publier à votre place.",
+        ],
+      },
+      {
+        type: 'callout',
+        text: "Un bon agent vous rend du temps sans vous retirer le contrôle. La règle de départ : il propose, vous validez. Vous lui laissez plus d'autonomie quand vous avez confiance.",
+      },
+      { type: 'h2', text: 'Pourquoi le réglage compte plus que l’outil' },
+      {
+        type: 'p',
+        text: "Les outils d'IA sont accessibles à tous. Ce qui fait la différence, c'est ce qu'on leur donne : une fiche d'entreprise juste, des exemples de vos vraies réponses, des règles claires (ce qu'il peut faire seul, ce qu'il doit vous soumettre). Un agent mal réglé écrit des textes génériques ; un agent bien réglé écrit comme vous.",
+      },
+      {
+        type: 'p',
+        text: "C'est aussi un travail dans la durée : chaque correction que vous faites devient une règle, et l'agent s'améliore semaine après semaine.",
+      },
+      { type: 'h2', text: 'Comment bien démarrer' },
+      {
+        type: 'ol',
+        items: [
+          "Choisir deux tâches qui vous prennent du temps chaque semaine, pas dix.",
+          "Rassembler vos informations : prestations, prix, zone, exemples de messages que vous avez écrits.",
+          'Commencer en mode « tout valider » pendant quelques semaines.',
+          'Faire un point régulier pour corriger et ajouter ce qui manque.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Faut-il des compétences techniques pour utiliser un agent IA ?',
+        a: "Non, si l'installation et le réglage sont faits pour vous. Au quotidien, vous lui écrivez simplement ce que vous voulez, en français.",
+      },
+      {
+        q: 'Mes données restent-elles à moi ?',
+        a: "Elles doivent l'être. Demandez où sont stockées vos informations, sur quel compte tourne l'agent et ce que vous gardez si vous arrêtez l'accompagnement.",
+      },
+      {
+        q: 'Combien coûte un agent IA pour une PME ?',
+        a: "Cela dépend de l'activité et des tâches confiées : il faut compter l'installation et le réglage, l'éventuel accompagnement, et l'abonnement à l'outil d'IA lui-même. Un devis permet de chiffrer selon vos besoins réels.",
+      },
+    ],
+  },
+  {
+    slug: 'repondre-avis-google-agent-ia',
+    title: 'Répondre aux avis Google avec un agent IA, sans perdre votre ton',
+    seoTitle: 'Répondre aux avis Google avec l’IA : méthode et règles à respecter',
+    description:
+      "Comment confier les réponses aux avis Google à un agent IA tout en gardant votre style, gérer les avis négatifs et demander des avis à vos clients dans le respect des règles de Google.",
+    keywords: [
+      'répondre avis Google',
+      'avis Google IA',
+      'demander des avis clients',
+      'fiche Google Business',
+      'e-réputation PME',
+    ],
+    category: 'Agents IA',
+    date: '2026-12-03',
+    updated: '2026-12-03',
+    readingMinutes: 6,
+    excerpt:
+      "Répondre à chaque avis compte pour votre réputation et pour votre visibilité. Un agent IA peut le faire avec vos mots, à condition de bien le régler.",
+    content: [
+      {
+        type: 'p',
+        text: "Vos futurs clients lisent vos avis, et ils lisent aussi vos réponses. Une fiche où chaque avis reçoit une réponse personnelle inspire confiance. Le problème : répondre prend du temps, et les réponses copiées-collées se voient tout de suite.",
+      },
+      { type: 'h2', text: 'Apprendre votre ton à partir de vos vraies réponses' },
+      {
+        type: 'p',
+        text: "La bonne méthode consiste à partir de ce que vous avez déjà écrit. On rassemble vos réponses passées et on en tire une bibliothèque de ton : vos formules habituelles, la longueur, le tutoiement ou le vouvoiement, vos émojis éventuels. L'agent répond ensuite avec ce style, en variant pour ne jamais répéter deux fois la même phrase.",
+      },
+      {
+        type: 'ul',
+        items: [
+          'Il reprend le prénom du client et un détail de son avis.',
+          'Il garde vos formules, sans en faire trop.',
+          'Il apprend de chaque correction que vous faites.',
+        ],
+      },
+      { type: 'h2', text: 'Les avis négatifs : jamais en automatique' },
+      {
+        type: 'p',
+        text: "Pour un avis à trois étoiles ou moins, l'agent ne publie rien seul. Il vous prépare une ou deux propositions : calmes, factuelles, avec une invitation à vous contacter. Vous choisissez, vous ajustez, vous publiez. Une réponse posée à un avis négatif rassure souvent plus qu'une série d'avis parfaits.",
+      },
+      { type: 'h2', text: 'Demander des avis, dans les règles de Google' },
+      {
+        type: 'p',
+        text: "Un agent peut aussi écrire à vos clients pour leur demander un avis après une prestation. Les règles de Google sont strictes sur ce point, et il faut les respecter :",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Demander à tous vos clients, sans trier ceux qui seraient satisfaits.",
+          "Ne proposer aucune contrepartie : ni remise, ni cadeau, ni concours en échange d'un avis.",
+          'Ne jamais écrire ou publier un avis à la place de quelqu’un.',
+          'Une seule demande par client, avec un message personnel et simple.',
+        ],
+      },
+      {
+        type: 'callout',
+        text: "Des avis réguliers, détaillés et authentiques valent mieux qu'une note parfaite obtenue d'un coup. C'est ce que lisent vos clients, et ce que regardent les moteurs de recherche et les assistants IA.",
+      },
+      { type: 'h2', text: 'En pratique' },
+      {
+        type: 'ol',
+        items: [
+          'Rassembler vos réponses existantes pour créer la bibliothèque de ton.',
+          'Valider les premières réponses une par une et corriger ce qui ne vous ressemble pas.',
+          "Laisser ensuite l'agent publier seul les réponses aux avis positifs, si vous le souhaitez.",
+          'Garder la main sur les avis négatifs et sur les campagnes de demande d’avis.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "L'agent peut-il publier directement sur ma fiche Google ?",
+        a: "Techniquement oui, mais cela demande un accès autorisé à votre fiche Google Business. Sans cet accès, il prépare les réponses et vous les publiez en un clic.",
+      },
+      {
+        q: 'Les clients verront-ils que la réponse est écrite par une IA ?',
+        a: "Si l'agent est bien réglé sur vos propres réponses, il écrit comme vous. Vous restez responsable de ce qui est publié : c'est pour cela que la validation compte au début.",
+      },
+      {
+        q: 'Peut-on offrir une remise contre un avis ?',
+        a: "Non. Les règles de Google interdisent toute contrepartie en échange d'un avis, et ces avis peuvent être supprimés.",
+      },
+    ],
+  },
+  {
+    slug: 'prospection-agent-ia-artisans-independants',
+    title: 'Prospection avec un agent IA : le guide pour artisans et indépendants',
+    seoTitle: 'Prospecter avec un agent IA quand on est artisan ou indépendant',
+    description:
+      "Trouver des entreprises à contacter, écrire un message qui donne envie, relancer sans insister : comment un agent IA prépare votre prospection, et les règles à respecter en Suisse et en France.",
+    keywords: [
+      'prospection agent IA',
+      'trouver des clients professionnels',
+      'démarchage entreprises',
+      'prospection artisan',
+      'automatiser la prospection',
+    ],
+    category: 'Agents IA',
+    date: '2026-12-03',
+    updated: '2026-12-03',
+    readingMinutes: 7,
+    excerpt:
+      "La prospection, presque personne n'aime la faire. Un agent IA peut préparer tout le travail : la liste, les messages, le suivi. À vous les rendez-vous.",
+    content: [
+      {
+        type: 'p',
+        text: "Pour beaucoup d'indépendants, le démarchage est la tâche qu'on repousse toujours. Pourtant, un ou deux clients professionnels réguliers peuvent changer une année. Un agent IA ne fera pas les rendez-vous à votre place, mais il peut préparer tout ce qui vient avant.",
+      },
+      { type: 'h2', text: '1. Une liste ciblée, pas un annuaire' },
+      {
+        type: 'p',
+        text: "Chaque semaine, l'agent choisit une famille d'entreprises (par exemple celles qui ont des véhicules, des locaux ou une clientèle proche de la vôtre) et en repère une dizaine autour de chez vous, à partir d'informations publiques. Vous validez la liste avant tout envoi.",
+      },
+      { type: 'h2', text: '2. Un message différent pour chaque entreprise' },
+      {
+        type: 'ul',
+        items: [
+          "Il parle d'abord d'eux : leur activité, un besoin probable.",
+          'Il propose une seule chose concrète, facile à accepter.',
+          'Il finit par une question simple.',
+          'Il ne copie jamais le même message d’une entreprise à l’autre.',
+        ],
+      },
+      { type: 'h2', text: '3. Un suivi propre' },
+      {
+        type: 'p',
+        text: "Une seule relance, quelques jours plus tard. Un « non » ou une demande d'arrêt, et l'entreprise n'est plus jamais recontactée. Quand quelqu'un répond oui, l'agent vous prévient tout de suite avec des créneaux à proposer.",
+      },
+      { type: 'h2', text: 'Les règles à respecter' },
+      {
+        type: 'p',
+        text: "La prospection par e-mail est encadrée, et les règles ne sont pas les mêmes partout. En Suisse, la loi contre la concurrence déloyale vise notamment la publicité de masse envoyée sans consentement préalable. En France, la prospection par e-mail vers des professionnels est en principe possible si le message concerne leur activité et permet de s'opposer facilement aux envois. Dans les deux cas, quelques principes s'imposent :",
+      },
+      {
+        type: 'ul',
+        items: [
+          'Des messages individuels, peu nombreux, jamais des envois en masse.',
+          'Un expéditeur clairement identifié, avec un moyen simple de ne plus être contacté.',
+          'Uniquement des coordonnées professionnelles publiques.',
+          "Le respect immédiat de toute demande d'arrêt.",
+        ],
+      },
+      {
+        type: 'callout',
+        text: "Ces repères ne remplacent pas un conseil juridique. En cas de doute sur votre situation, renseignez-vous auprès d'un professionnel ou de l'autorité compétente.",
+      },
+      { type: 'h2', text: 'Ce que vous gardez' },
+      {
+        type: 'p',
+        text: "Le choix des cibles, la validation des messages et, surtout, le rendez-vous. L'agent prépare le terrain ; la relation, c'est vous.",
+      },
+    ],
+    faq: [
+      {
+        q: 'Combien d’entreprises contacter par semaine ?',
+        a: "Mieux vaut peu et bien : une dizaine de messages vraiment personnalisés donnent souvent plus de réponses qu'une centaine de messages génériques, et restent dans un cadre raisonnable.",
+      },
+      {
+        q: "L'agent peut-il aussi démarcher des particuliers ?",
+        a: "La prospection non sollicitée de particuliers par e-mail est beaucoup plus encadrée. Pour les particuliers, on privilégie plutôt les avis, la visibilité locale et la fidélisation de vos clients existants.",
+      },
+      {
+        q: 'Faut-il un logiciel de prospection en plus ?',
+        a: "Pas forcément. Pour une petite entreprise, un agent bien réglé et une messagerie professionnelle suffisent souvent pour démarrer.",
       },
     ],
   },

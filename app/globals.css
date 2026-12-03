@@ -302,10 +302,60 @@
   animation: floaty 6s ease-in-out infinite;
 }
 
+/* Section Agents IA : bulles de conversation */
+@keyframes agentBulle {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.agent-bulle {
+  animation: agentBulle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes agentPoint {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.agent-point {
+  animation: agentPoint 1s ease-in-out infinite;
+}
+
+@keyframes agentFleche {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.agent-fleche {
+  animation: agentFleche 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .text-shimmer,
-  .animate-floaty {
+  .animate-floaty,
+  .agent-bulle,
+  .agent-point,
+  .agent-fleche {
     animation: none;
   }
   .hero-enter {
