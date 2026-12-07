@@ -236,7 +236,7 @@ export function NettoraApp({ initial }: { initial: Etat }) {
                         <button className={`nt-row ${selId === p.id ? 'sel' : ''}`} onClick={() => ouvrirFiche(p.id)}>
                           <span className="nt-row-main">
                             <b>{p.entreprise}{maintenant - new Date(p.cree_le).getTime() < RECENT_MS && <span className="nt-neuf">Nouveau</span>}</b>
-                            <small>{majuscule(p.secteur)} · {p.ville} · {echeance(p.prochaine_action)}</small>
+                            <small><span className="nt-statut-mob"><Statut s={p.statut} /></span>{majuscule(p.secteur)} · {p.ville} · {echeance(p.prochaine_action)}</small>
                             {p.raison && <em>{p.raison}</em>}
                             {p.produits_conseilles?.length > 0 && <span className="nt-row-prod">À proposer : {nomsProduits(p.produits_conseilles)}</span>}
                           </span>
