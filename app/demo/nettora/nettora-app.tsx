@@ -386,6 +386,7 @@ function Fiche(props: {
 
       <dl className="nt-infos">
         <div><dt>Contact</dt><dd>{p.contact_nom ?? 'À trouver'}</dd></div>
+        <div><dt>Téléphone</dt><dd>{p.telephone ? <a href={`tel:${p.telephone.replace(/\s/g, '')}`}>{p.telephone}</a> : '—'}</dd></div>
         <div><dt>E-mail</dt><dd>{p.contact_email ?? '—'}</dd></div>
         <div><dt>Site</dt><dd>{p.site_web ? <a href={p.site_web} target="_blank" rel="noreferrer">{p.site_web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : '—'}</dd></div>
         <div><dt>Prochaine action</dt><dd>{dateCourte(p.prochaine_action)}</dd></div>
@@ -417,6 +418,10 @@ function Fiche(props: {
           <button onClick={() => onDemande(`Résume-moi ${p.entreprise} (${p.ville}) avant mon appel`)}>Préparer mon appel</button>
         </div>
       </div>
+
+      {p.telephone && (
+        <a className="nt-appeler" href={`tel:${p.telephone.replace(/\s/g, '')}`}>Appeler {p.contact_nom ?? p.entreprise}</a>
+      )}
 
       {(activites.length > 0 || emails.length > 0) && (
         <div className="nt-bloc">
