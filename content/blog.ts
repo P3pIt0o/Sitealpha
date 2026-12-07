@@ -1,3 +1,5 @@
+import { agentArticles } from './blog-agents'
+
 export const SITE_URL = 'https://sitealpha.ch'
 
 export const AUTHOR = {
@@ -23,7 +25,7 @@ export type Article = {
   seoTitle: string
   description: string
   keywords: string[]
-  category: 'SEO' | 'Création de site'
+  category: 'SEO' | 'Création de site' | 'Agents IA'
   date: string
   updated: string
   readingMinutes: number
@@ -32,7 +34,7 @@ export type Article = {
   faq: FaqItem[]
 }
 
-export const articles: Article[] = [
+const baseArticles: Article[] = [
   {
     slug: 'referencement-ia-chatgpt-perplexity-google-pme-suisse-romande',
     title:
@@ -636,6 +638,9 @@ export const articles: Article[] = [
     ],
   },
 ]
+
+/** Les articles « Agents IA » en tête (les plus récents). */
+export const articles: Article[] = [...agentArticles, ...baseArticles]
 
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug)

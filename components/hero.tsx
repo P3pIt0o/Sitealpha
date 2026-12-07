@@ -42,7 +42,7 @@ export function Hero() {
           <span className="flex size-4 items-center justify-center rounded-[3px] bg-[#d52b1e] text-[10px] font-bold text-white">
             +
           </span>
-          Agence web · Genève &amp; Suisse romande
+          Agents IA &amp; sites web · Genève &amp; Suisse romande
         </div>
 
         <h1

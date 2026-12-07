@@ -302,7 +302,44 @@
   animation: floaty 6s ease-in-out infinite;
 }
 
+/* Agents IA : les lignes du journal arrivent une à une quand le bloc devient visible */
+@keyframes agentRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.agent-row {
+  opacity: 0;
+}
+
+.is-visible .agent-row,
+.agent-log-static .agent-row {
+  animation: agentRowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes agentPulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(52 211 153 / 0.08);
+  }
+}
+
+.agent-dot {
+  box-shadow: 0 0 0 4px rgb(52 211 153 / 0.18);
+  animation: agentPulse 2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .agent-row {
+    opacity: 1;
+    animation: none !important;
+  }
+  .agent-dot,
   .animate-marquee,
   .text-shimmer,
   .animate-floaty {

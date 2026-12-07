@@ -205,16 +205,20 @@ export default async function ArticlePage({
 
           <aside className="mt-14 rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center">
             <h2 className="text-pretty text-2xl font-bold">
-              Un projet de site ou de référencement ?
+              {article.category === 'Agents IA'
+                ? 'Un agent IA pour votre entreprise ?'
+                : 'Un projet de site ou de référencement ?'}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
-              Parlons-en. Je vous réponds personnellement et sans engagement.
+              {article.category === 'Agents IA'
+                ? 'Découvrez comment je conçois et suis des agents IA sur mesure, à Genève, en Suisse romande et en France.'
+                : 'Parlons-en. Je vous réponds personnellement et sans engagement.'}
             </p>
             <Link
-              href="/#contact"
+              href={article.category === 'Agents IA' ? '/agents-ia' : '/#contact'}
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform duration-300 hover:scale-[1.03]"
             >
-              Me contacter
+              {article.category === 'Agents IA' ? 'Découvrir les agents IA' : 'Me contacter'}
               <ArrowUpRight className="size-4" />
             </Link>
           </aside>

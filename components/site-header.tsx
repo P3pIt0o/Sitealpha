@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
+  { label: 'Agents IA', href: '/agents-ia' },
   { label: 'Services', href: '/#services' },
   { label: 'Projets', href: '/#projets' },
   { label: "L'agence", href: '/#agence' },

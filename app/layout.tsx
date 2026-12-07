@@ -13,13 +13,17 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Création de site internet à Genève | SiteAlpha – Agence web',
+    default: 'Agents IA et création de site internet à Genève | SiteAlpha',
     template: '%s | SiteAlpha',
   },
   description:
-    "Agence web à Genève spécialisée dans la création de sites vitrines et e-commerce sur mesure. Référencement Google inclus, design responsive et sites rapides pensés pour convertir.",
+    "Agents IA sur mesure et création de sites internet à Genève : des agents qui publient, relancent vos clients et préparent vos devis, et des sites rapides, bien référencés, pensés pour convertir.",
   applicationName: 'SiteAlpha',
   keywords: [
+    'agent IA Genève',
+    'agent IA entreprise',
+    'agent IA sur mesure',
+    'agence IA Genève',
     'agence web Genève',
     'création site internet Genève',
     'site vitrine Genève',
@@ -27,22 +31,21 @@ export const metadata: Metadata = {
     'référencement Google Genève',
     'création de site web Suisse romande',
   ],
-  generator: 'v0.app',
-  alternates: { canonical: SITE_URL },
+    alternates: { canonical: SITE_URL },
   openGraph: {
     type: 'website',
     siteName: 'SiteAlpha',
     locale: 'fr_CH',
     url: SITE_URL,
-    title: 'Création de site internet à Genève | SiteAlpha – Agence web',
+    title: 'Agents IA et création de site internet à Genève | SiteAlpha',
     description:
-      "Agence web à Genève spécialisée dans la création de sites vitrines et e-commerce sur mesure. Référencement Google inclus et design responsive.",
+      "Agents IA sur mesure et sites internet rapides et bien référencés, pour les entreprises de Genève et de Suisse romande.",
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Création de site internet à Genève | SiteAlpha – Agence web',
+    title: 'Agents IA et création de site internet à Genève | SiteAlpha',
     description:
-      "Agence web à Genève : création de sites vitrines et e-commerce sur mesure, référencement Google inclus.",
+      "Agents IA sur mesure et sites internet pour les entreprises de Genève et de Suisse romande.",
   },
 }
 
@@ -61,7 +64,7 @@ export default function RootLayout({
     '@type': 'ProfessionalService',
     name: 'SiteAlpha',
     description:
-      "Agence web à Genève spécialisée dans la création de sites vitrines et e-commerce sur mesure, avec référencement Google inclus, pour les PME de Suisse romande.",
+      "Agents IA sur mesure et création de sites internet à Genève, pour les PME et indépendants de Suisse romande et de France.",
     url: SITE_URL,
     address: {
       '@type': 'PostalAddress',
@@ -74,6 +77,8 @@ export default function RootLayout({
       { '@type': 'AdministrativeArea', name: 'Suisse romande' },
     ],
     serviceType: [
+      'Agent IA sur mesure',
+      "Automatisation par l'intelligence artificielle",
       'Création de site internet',
       'Site vitrine',
       'Site e-commerce',

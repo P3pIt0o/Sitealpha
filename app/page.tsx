@@ -1,6 +1,7 @@
 import { ScrollProgress } from '@/components/scroll-progress'
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
+import { Agents } from '@/components/agents'
 import { TechMarquee } from '@/components/tech-marquee'
 import { Services } from '@/components/services'
 import { Projects } from '@/components/projects'
@@ -15,6 +16,7 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
+        <Agents />
         <TechMarquee />
         <Services />
         <Projects />
