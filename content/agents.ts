@@ -49,6 +49,6 @@ export const agentFaq = [
   },
   {
     q: 'Travaillez-vous uniquement à Genève ?',
-    a: "Je suis basé à côté de Genève et j'accompagne des entreprises dans toute la Suisse romande et en France. La mise en place se fait à distance ; on peut aussi se voir sur place autour de Genève.",
+    a: "Je suis basé dans le Grand Genève, côté Pays de Gex, et j'accompagne des entreprises à Genève, dans toute la Suisse romande, à Annecy et partout en France. La mise en place se fait à distance ; on peut aussi se voir sur place autour de Genève.",
   },
 ]
