@@ -203,7 +203,7 @@ export function NettoraApp({ initial }: { initial: Etat }) {
             <form className="nt-cmd" onSubmit={(e) => { e.preventDefault(); lancer(commande) }}>
               <label htmlFor="nt-cmd">Que doit faire votre agent ?</label>
               <div className="nt-cmd-row">
-                <input id="nt-cmd" value={commande} onChange={(e) => setCommande(e.target.value)} placeholder="Ex. : trouve 10 hôtels à démarcher à Annecy" autoComplete="off" />
+                <input id="nt-cmd" value={commande} onChange={(e) => setCommande(e.target.value)} placeholder="Ex. : 10 hôtels à Annecy" autoComplete="off" />
                 <button type="submit" disabled={!commande.trim()}>Lancer</button>
               </div>
               <div className="nt-chips">
