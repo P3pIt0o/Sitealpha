@@ -41,7 +41,7 @@ export const agentFaq = [
   },
   {
     q: 'Mes données restent-elles confidentielles ?',
-    a: "Oui. Chaque agent est construit pour une seule entreprise et n'accède qu'aux outils que vous lui ouvrez. Les accès sont limités au strict nécessaire et vous pouvez les retirer à tout moment.",
+    a: "Oui. C'est vous qui décidez de ce que l'agent peut voir et faire : il n'accède qu'aux outils que vous lui ouvrez, avec des accès limités au strict nécessaire, et vous pouvez les retirer à tout moment. Chaque agent est construit pour une seule entreprise ; vos informations ne servent à personne d'autre.",
   },
   {
     q: 'Combien coûte un agent IA sur mesure ?',

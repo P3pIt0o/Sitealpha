@@ -11,18 +11,18 @@ import { cn } from '@/lib/utils'
 
 const STEPS = [
   {
-    title: 'Nous récupérons votre historique',
-    desc: 'Messages, avis, publications, devis : tout ce qui raconte votre façon de travailler.',
-    log: ["Lecture de l'historique des messages", 'Import des avis clients', 'Analyse des publications passées'],
+    title: 'On apprend à vous connaître',
+    desc: "Un échange sur votre métier, vos clients et ce que vous voulez lui confier. Vous décidez de ce qu'il peut voir.",
+    log: ['Votre métier', 'Vos clients', 'Les tâches à lui confier'],
   },
   {
-    title: 'Votre agent apprend votre métier',
-    desc: 'Vos prestations, vos prix, votre ton, vos clients. Il parle comme vous.',
+    title: 'Il apprend votre façon de travailler',
+    desc: 'Vos prestations, vos prix, votre ton. Il parle comme vous.',
     log: ['Apprentissage du ton', 'Prestations et tarifs intégrés', 'Règles de validation définies'],
   },
   {
     title: 'Nous construisons votre écosystème',
-    desc: 'Vos outils reliés entre eux et à votre agent : agenda, messagerie, réseaux, documents.',
+    desc: 'Agenda, messagerie, réseaux, documents : reliés à votre agent, avec les seuls accès que vous lui donnez.',
     log: ['Agenda relié', 'Messagerie reliée', 'Réseaux et documents reliés'],
   },
   {
@@ -176,7 +176,7 @@ export function AgentBuild() {
               Comment naît votre agent
             </h2>
             <p className="mt-3 max-w-md text-muted-foreground max-lg:hidden">
-              Chaque agent est construit à partir de vos propres données. Il ne ressemble à aucun autre.
+              Chaque agent est construit pour votre entreprise. Il ne ressemble à aucun autre.
             </p>
             <ol className="mt-6 lg:mt-10">
               {STEPS.map((s, i) => {
