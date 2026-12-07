@@ -26,9 +26,13 @@ export async function sql<T = Record<string, unknown>>(query: string, params: un
   return data.rows;
 }
 
-// Les routes appelées par l'agent exigent un jeton partagé (variable NETTORA_AGENT_TOKEN).
-export function agentAutorise(req: Request): boolean {
-  const attendu = process.env.NETTORA_AGENT_TOKEN;
-  if (!attendu) return false;
-  return req.headers.get('authorization') === `Bearer ${attendu}`;
+// Les routes de l'agent exigent un jeton. Seule son empreinte SHA-256 est en base (table agent_cles) :
+// le jeton lui-même ne quitte jamais l'ordinateur de l'agent.
+export async function agentAutorise(req: Request): Promise<boolean> {
+  const h = req.headers.get('authorization') ?? '';
+  if (!h.startsWith('Bearer ') || h.length < 40 || !dbPrete()) return false;
+  const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(h.slice(7)));
+  const empreinte = Array.from(new Uint8Array(octets), (b) => b.toString(16).padStart(2, '0')).join('');
+  const rows = await sql('SELECT 1 FROM agent_cles WHERE empreinte = $1', [empreinte]);
+  return rows.length > 0;
 }
