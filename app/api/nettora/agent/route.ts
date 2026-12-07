@@ -10,7 +10,7 @@ function refus() {
 
 // L'agent récupère les demandes écrites dans le logiciel qu'il n'a pas encore traitées.
 export async function GET(req: Request) {
-  if (!agentAutorise(req)) return refus();
+  if (!(await agentAutorise(req))) return refus();
   const demandes = await sql(
     "SELECT id, texte, cree_le FROM messages WHERE auteur = 'vous' AND traite = false ORDER BY cree_le",
   );
@@ -19,7 +19,7 @@ export async function GET(req: Request) {
 
 // L'agent écrit dans le logiciel : prospects, activités, e-mails, demandes traitées.
 export async function POST(req: Request) {
-  if (!agentAutorise(req)) return refus();
+  if (!(await agentAutorise(req))) return refus();
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const s = (k: string, max = 2000) => (typeof b[k] === 'string' ? (b[k] as string).trim().slice(0, max) : null);
 

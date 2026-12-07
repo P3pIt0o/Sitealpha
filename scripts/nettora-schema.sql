@@ -74,3 +74,4 @@ INSERT INTO produits (ref, nom, usage, cible, conditionnement, argument) VALUES
 ON CONFLICT (ref) DO NOTHING;
 
 ALTER TABLE prospects ADD COLUMN IF NOT EXISTS telephone TEXT;
+CREATE TABLE IF NOT EXISTS agent_cles (empreinte TEXT PRIMARY KEY, nom TEXT NOT NULL DEFAULT 'agent', cree_le TIMESTAMPTZ NOT NULL DEFAULT now());
