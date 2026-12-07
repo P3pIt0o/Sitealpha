@@ -19,8 +19,21 @@ export type Etat = {
   messages: Message[];
 };
 
+// Développement local sans accès direct à la base : lecture seule des vraies données depuis la version en ligne.
+async function lireEtatDistant(): Promise<Etat | null> {
+  const base = process.env.NETTORA_REMOTE;
+  if (!base || process.env.NODE_ENV === 'production') return null;
+  const headers: Record<string, string> = {};
+  if (process.env.NETTORA_REMOTE_BYPASS) headers['x-vercel-protection-bypass'] = process.env.NETTORA_REMOTE_BYPASS;
+  const r = await fetch(base.replace(/\/$/, '') + '/api/nettora/etat', { headers, cache: 'no-store' });
+  return r.ok ? ((await r.json()) as Etat) : null;
+}
+
 export async function lireEtat(): Promise<Etat> {
-  if (!dbPrete()) return { pret: false, produits: [], prospects: [], activites: [], emails: [], messages: [] };
+  if (!dbPrete()) {
+    const distant = await lireEtatDistant();
+    return distant ?? { pret: false, produits: [], prospects: [], activites: [], emails: [], messages: [] };
+  }
   const [produits, prospects, activites, emails, messages] = await Promise.all([
     sql<Produit>('SELECT ref, nom, usage, cible, conditionnement, argument FROM produits ORDER BY ref'),
     sql<Prospect>(
