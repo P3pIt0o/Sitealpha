@@ -1,7 +1,12 @@
 // Accès à la base de la démo Nettora via l'API HTTP de Neon (aucune dépendance ajoutée).
 // La chaîne de connexion vient de la variable d'environnement posée par Vercel Storage.
 
-const CONN = process.env.NETTORA_DATABASE_URL ?? process.env.DATABASE_URL ?? '';
+const CONN =
+  process.env.NETTORA_DATABASE_URL ??
+  process.env.NETTORA_POSTGRES_URL ??
+  process.env.NETTORA_URL ??
+  process.env.DATABASE_URL ??
+  '';
 
 export function dbPrete(): boolean {
   return CONN.startsWith('postgres');
