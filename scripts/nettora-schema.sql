@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS prospects (
   source TEXT NOT NULL,         -- d'où vient l'information publique
   contact_nom TEXT,
   contact_email TEXT,
+  telephone TEXT,
   statut TEXT NOT NULL DEFAULT 'à contacter', -- à contacter, contacté, à relancer, rendez-vous, client, sans suite
   raison TEXT,                  -- pourquoi l'appeler maintenant
   produits_conseilles TEXT[] DEFAULT '{}',
@@ -71,3 +72,5 @@ INSERT INTO produits (ref, nom, usage, cible, conditionnement, argument) VALUES
  ('NT-401','Détartrant Machines','Entretien des lave-linge et sèche-linge','laverie, hôtel','Bidon 5 L','Prolonge la durée de vie des machines'),
  ('NT-501','Nettoyant Vitres Sans Traces','Vitrines, baies vitrées','commerce, nettoyage, hôtel','Bidon 5 L','Séchage rapide sans traces')
 ON CONFLICT (ref) DO NOTHING;
+
+ALTER TABLE prospects ADD COLUMN IF NOT EXISTS telephone TEXT;

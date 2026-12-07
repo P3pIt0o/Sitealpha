@@ -3,7 +3,7 @@ import { sql, dbPrete } from './db';
 export type Produit = { ref: string; nom: string; usage: string; cible: string; conditionnement: string; argument: string };
 export type Prospect = {
   id: number; entreprise: string; secteur: string; ville: string; site_web: string | null; source: string;
-  contact_nom: string | null; contact_email: string | null; statut: string; raison: string | null;
+  contact_nom: string | null; contact_email: string | null; telephone: string | null; statut: string; raison: string | null;
   produits_conseilles: string[]; prochaine_action: string | null; cree_le: string;
 };
 export type Activite = { id: number; prospect_id: number | null; entreprise: string | null; auteur: string; type: string; resume: string; cree_le: string };

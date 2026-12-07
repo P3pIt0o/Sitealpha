@@ -28,15 +28,16 @@ export async function POST(req: Request) {
       const statut = STATUTS.includes(s('statut') ?? '') ? s('statut') : 'à contacter';
       const produits = Array.isArray(b.produits) ? (b.produits as unknown[]).filter((x) => typeof x === 'string').slice(0, 4) : [];
       const rows = await sql<{ id: number }>(
-        `INSERT INTO prospects (entreprise, secteur, ville, site_web, source, contact_nom, contact_email, statut, raison, produits_conseilles, prochaine_action)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+        `INSERT INTO prospects (entreprise, secteur, ville, site_web, source, contact_nom, contact_email, statut, raison, produits_conseilles, prochaine_action, telephone)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
          ON CONFLICT (entreprise, ville) DO UPDATE SET
            statut = EXCLUDED.statut, raison = COALESCE(EXCLUDED.raison, prospects.raison),
            produits_conseilles = EXCLUDED.produits_conseilles, prochaine_action = EXCLUDED.prochaine_action,
-           contact_email = COALESCE(EXCLUDED.contact_email, prospects.contact_email)
+           contact_email = COALESCE(EXCLUDED.contact_email, prospects.contact_email),
+           telephone = COALESCE(EXCLUDED.telephone, prospects.telephone)
          RETURNING id`,
         [s('entreprise', 200), s('secteur', 80), s('ville', 80), s('site_web', 300), s('source', 300) ?? 'recherche publique',
-         s('contact_nom', 120), s('contact_email', 200), statut, s('raison', 400), produits, s('prochaine_action', 10)],
+         s('contact_nom', 120), s('contact_email', 200), statut, s('raison', 400), produits, s('prochaine_action', 10), s('telephone', 30)],
       );
       return Response.json({ id: rows[0]?.id });
     }
