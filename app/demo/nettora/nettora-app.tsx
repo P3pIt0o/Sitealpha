@@ -88,6 +88,7 @@ export function NettoraApp({ initial }: { initial: Etat }) {
   const [agentOuvert, setAgentOuvert] = useState(false)
   const [maintenant, setMaintenant] = useState(() => Date.now())
   const [hors, setHors] = useState(false)
+  const [commande, setCommande] = useState('')
 
   const rafraichir = useCallback(async () => {
     try {
@@ -128,8 +129,15 @@ export function NettoraApp({ initial }: { initial: Etat }) {
     .sort((a, b) =>
       (a.statut === 'à relancer' ? 0 : 1) - (b.statut === 'à relancer' ? 0 : 1) ||
       (a.prochaine_action ?? '9999').localeCompare(b.prochaine_action ?? '9999'))
-    .slice(0, 8)
+    .slice(0, 5)
   const nomsProduits = (refs: string[]) => (refs ?? []).map((r) => produitsParRef.get(r)?.nom ?? r).join(', ')
+  const lancer = (t: string) => {
+    const v = t.trim()
+    if (!v) return
+    demanderAgent.current(v)
+    setCommande('')
+    setAgentOuvert(true)
+  }
   const ouvrirFiltre = (s: string) => { setFiltre(s); setVue('prospects'); setSelId(null) }
 
   const liste = prospects.filter((p) => {
@@ -188,16 +196,24 @@ export function NettoraApp({ initial }: { initial: Etat }) {
               <div>
                 <p className="nt-date">{new Date(maintenant).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
                 <h1>Bonjour Julien</h1>
-                <p className="nt-sub">
-                  {aAppeler.length
-                    ? `${stats.aAppeler} entreprise${stats.aAppeler > 1 ? 's' : ''} à appeler. Les plus urgentes sont en haut, avec la raison de l'appel.`
-                    : 'Aucun appel prévu pour le moment. Demandez à votre agent de trouver de nouvelles entreprises.'}
-                </p>
+                <p className="nt-sub">Votre agent trouve les entreprises, leur écrit et prépare vos appels. Vous n&apos;avez plus qu&apos;à appeler.</p>
               </div>
-              <button className="nt-btn-sec" onClick={() => { demanderAgent.current('Fais-moi le débrief : ce qui a été fait, les entreprises les plus chaudes et les prochaines actions.'); setAgentOuvert(true) }}>
-                Demander le débrief
-              </button>
             </header>
+
+            <form className="nt-cmd" onSubmit={(e) => { e.preventDefault(); lancer(commande) }}>
+              <label htmlFor="nt-cmd">Que doit faire votre agent ?</label>
+              <div className="nt-cmd-row">
+                <input id="nt-cmd" value={commande} onChange={(e) => setCommande(e.target.value)} placeholder="Ex. : trouve 10 hôtels à démarcher à Annecy" autoComplete="off" />
+                <button type="submit" disabled={!commande.trim()}>Lancer</button>
+              </div>
+              <div className="nt-chips">
+                {[
+                  ['Trouver des prospects', 'Trouve 10 laveries à démarcher autour de Lyon'],
+                  ['Écrire aux prospects', 'Écris aux prospects qui ont une adresse e-mail publique pour leur proposer un échantillon'],
+                  ['Faire le débrief', 'Fais-moi le débrief : ce qui a été fait, les entreprises les plus chaudes et les prochaines actions.'],
+                ].map(([l, t]) => <button type="button" key={l} onClick={() => lancer(t)}>{l}</button>)}
+              </div>
+            </form>
 
             {prospects.length > 0 && (
               <div className="nt-pipe" aria-label="Avancement des prospects">
@@ -217,16 +233,10 @@ export function NettoraApp({ initial }: { initial: Etat }) {
               </div>
             )}
 
-            <dl className="nt-kpis">
-              <div><dt>À appeler</dt><dd>{stats.aAppeler}</dd></div>
-              <div><dt>E-mails envoyés cette semaine</dt><dd>{stats.envoyes}</dd></div>
-              <div><dt>Réponses reçues</dt><dd>{stats.reponses}</dd></div>
-              <div><dt>Rendez-vous</dt><dd>{stats.rdv}</dd></div>
-            </dl>
 
             <div className="nt-cols">
               <div>
-                <h2>À appeler aujourd&apos;hui</h2>
+                <h2>Vos prochains appels <small>Touchez une entreprise pour voir sa fiche</small></h2>
                 {aAppeler.length === 0 ? (
                   <Vide onDemande={(t) => demanderAgent.current(t)} />
                 ) : (
@@ -253,10 +263,13 @@ export function NettoraApp({ initial }: { initial: Etat }) {
                     ))}
                   </ul>
                 )}
+                {stats.aAppeler > aAppeler.length && (
+                  <button className="nt-voir" onClick={() => ouvrirFiltre('tous')}>Voir les {prospects.length} prospects</button>
+                )}
               </div>
               <div>
                 <h2>Ce que l&apos;agent a fait</h2>
-                <Journal activites={etat.activites.slice(0, 12)} maintenant={maintenant} onOuvrir={ouvrirFiche} />
+                <Journal activites={etat.activites.slice(0, 6)} maintenant={maintenant} onOuvrir={ouvrirFiche} />
               </div>
             </div>
           </section>
@@ -706,7 +719,7 @@ function Agent(props: {
       {!ouvert && !masque && (
         <button className="nt-agent-fab" onClick={() => { setOuvert(true); setTimeout(() => champ.current?.focus(), 50) }}>
           <span className={`nt-pulse ${travaille ? 'actif' : ''}`} aria-hidden />
-          Agent
+          Parler à l&apos;agent
         </button>
       )}
     </>

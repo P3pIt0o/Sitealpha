@@ -277,6 +277,19 @@ button.nt-tr:hover { background: rgba(13,115,80,.04); }
 .nt-direct li { font-size: 13px; color: var(--muted); line-height: 1.35; animation: nt-in .3s ease both; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .nt-direct b { color: var(--ink); font-weight: 650; }
 
+/* Commande principale */
+.nt-cmd { margin-top: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 12px 30px -24px rgba(15,34,25,.45); }
+.nt-cmd label { display: block; font-size: 17px; font-weight: 750; letter-spacing: -0.01em; margin-bottom: 10px; }
+.nt-cmd-row { display: flex; gap: 8px; }
+.nt-cmd-row input { flex: 1; min-width: 0; min-height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font: inherit; font-size: 15.5px; color: var(--ink); }
+.nt-cmd-row input:focus { outline: none; border-color: var(--green); background: #fff; }
+.nt-cmd-row button { flex: none; min-height: 50px; padding: 0 22px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; }
+.nt-cmd-row button:disabled { opacity: .4; cursor: default; }
+.nt-cmd .nt-chips { margin-top: 12px; }
+.nt h2 small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.nt-voir { margin-top: 12px; min-height: 44px; padding: 0 14px; border-radius: 11px; font-weight: 650; color: var(--green); }
+.nt-voir:hover { background: var(--green-soft); }
+
 /* Écran moyen : la fiche recouvre la zone centrale */
 @media (max-width: 1280px) {
   .nt-app { grid-template-columns: 210px minmax(0, 1fr) 340px; }
@@ -299,7 +312,6 @@ button.nt-tr:hover { background: rgba(13,115,80,.04); }
   .nt-statut-mob { display: inline; margin-right: 8px; }
   .nt-statut-mob .nt-statut { font-size: 11.5px; padding: 1px 8px; }
   .nt-head { flex-direction: column; align-items: flex-start; }
-  .nt-kpis { display: none; }
   .nt-pipe-leg { gap: 2px 12px; }
   .nt-call { width: 48px; height: 48px; }
   .nt-tr { grid-template-columns: 1fr auto; }
