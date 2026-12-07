@@ -1,293 +1,402 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
 import { cn } from '@/lib/utils'
 
 /**
- * « Comment naît votre agent » : section épinglée pilotée par le défilement.
- * Pluie de chiffres binaires (canvas), ligne de balayage continue, quatre étapes qui s'allument,
- * puis l'agent apparaît dans une interface de discussion. Aucun nom de logiciel ou de messagerie.
+ * « Comment naît votre agent » — section épinglée (ScrollTrigger) :
+ * des 0 et des 1 filent sur un fil lumineux, quittent le fil et construisent le robot au fil du défilement,
+ * puis son contour se dessine d'un trait continu (DrawSVG) pendant que les chiffres s'effacent.
  */
 
 const STEPS = [
-  {
-    title: 'On apprend à vous connaître',
-    desc: "Un échange sur votre métier, vos clients et ce que vous voulez lui confier. Vous décidez de ce qu'il peut voir.",
-    log: ['Votre métier', 'Vos clients', 'Les tâches à lui confier'],
-  },
-  {
-    title: 'Il apprend votre façon de travailler',
-    desc: 'Vos prestations, vos prix, votre ton. Il parle comme vous.',
-    log: ['Apprentissage du ton', 'Prestations et tarifs intégrés', 'Règles de validation définies'],
-  },
-  {
-    title: 'Nous construisons votre écosystème',
-    desc: 'Agenda, messagerie, réseaux, documents : reliés à votre agent, avec les seuls accès que vous lui donnez.',
-    log: ['Agenda relié', 'Messagerie reliée', 'Réseaux et documents reliés'],
-  },
-  {
-    title: 'Votre agent est prêt',
-    desc: 'Vous lui parlez comme à un collaborateur, depuis une simple discussion.',
-    log: ['Agent en ligne'],
-  },
+  { title: 'On apprend à vous connaître', desc: "Un échange sur votre métier, vos clients et ce que vous voulez lui confier. Vous décidez de ce qu'il peut voir." },
+  { title: 'Il apprend votre façon de travailler', desc: 'Vos prestations, vos prix, votre ton. Il parle comme vous.' },
+  { title: 'Nous construisons votre écosystème', desc: 'Agenda, messagerie, réseaux, documents : reliés à votre agent, avec les seuls accès que vous lui donnez.' },
+  { title: 'Votre agent est prêt', desc: 'Vous lui parlez comme à un collaborateur, dans une simple discussion.' },
 ]
+const TOOLS = ['Agenda', 'Messagerie', 'Réseaux', 'Documents']
 
-const CHAT = [
-  { me: true, text: "Qu'est-ce que j'ai demain ?" },
-  { me: false, text: "Trois rendez-vous. J'ai aussi préparé le devis demandé hier soir, il attend votre accord." },
-  { me: true, text: 'Envoie-le.' },
-  { me: false, text: "C'est envoyé. Je relance jeudi s'il n'y a pas de réponse." },
-]
+// Boîte de dessin du robot (mêmes coordonnées pour le placement des chiffres et le tracé SVG)
+const BW = 440
+const BH = 470
 
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const m = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduced(m.matches)
-    const on = () => setReduced(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return reduced
+type Shape = { kind: 'rr'; x: number; y: number; w: number; h: number; r: number } | { kind: 'c'; x: number; y: number; r: number }
+const S: Record<string, Shape> = {
+  head: { kind: 'rr', x: 62, y: 28, w: 316, h: 226, r: 104 },
+  visor: { kind: 'rr', x: 104, y: 84, w: 232, h: 124, r: 60 },
+  earL: { kind: 'c', x: 56, y: 142, r: 34 },
+  earR: { kind: 'c', x: 384, y: 142, r: 34 },
+  neck: { kind: 'rr', x: 186, y: 254, w: 68, h: 26, r: 10 },
+  body: { kind: 'rr', x: 92, y: 280, w: 256, h: 178, r: 74 },
+  eyeL: { kind: 'rr', x: 150, y: 118, w: 54, h: 58, r: 27 },
+  eyeR: { kind: 'rr', x: 236, y: 118, w: 54, h: 58, r: 27 },
+  chest: { kind: 'rr', x: 196, y: 336, w: 48, h: 18, r: 9 },
 }
+const path2d = (s: Shape) => {
+  const p = new Path2D()
+  if (s.kind === 'rr') p.roundRect(s.x, s.y, s.w, s.h, s.r)
+  else p.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+  return p
+}
+
+type Particle = { x: number; y: number; glow: boolean; k: number; off: number; sp: number; lane: number; d: string }
+type Bit = { off: number; sp: number; lane: number; r: number; d: string }
+
+function robotTargets(): { bx: number; by: number; glow: boolean }[] {
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!ctx) return []
+  const P = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, path2d(v)]))
+  const inP = (k: string, x: number, y: number) => ctx.isPointInPath(P[k], x, y)
+  const out: { bx: number; by: number; glow: boolean }[] = []
+  for (let y = 0; y < BH; y += 6)
+    for (let x = 0; x < BW; x += 6) {
+      const glow = inP('eyeL', x, y) || inP('eyeR', x, y) || inP('chest', x, y)
+      const shell =
+        (inP('head', x, y) && !inP('visor', x, y)) ||
+        inP('earL', x, y) ||
+        inP('earR', x, y) ||
+        inP('neck', x, y) ||
+        (inP('body', x, y) && !inP('chest', x, y))
+      if (glow || shell) out.push({ bx: x, by: y, glow })
+    }
+  // du bas vers le haut, les yeux et le voyant en dernier
+  return out.sort((a, b) => Number(a.glow) - Number(b.glow) || b.by - a.by || a.bx - b.bx)
+}
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const ease = (x: number) => 1 - Math.pow(1 - x, 3)
+const toolAngle = (i: number) => -Math.PI / 2 + i * (Math.PI / 2) + Math.PI / 4
 
 export function AgentBuild() {
   const sectionRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const progressRef = useRef(0)
-  const [progress, setProgress] = useState(0)
-  const reduced = useReducedMotion()
+  const progress = useRef(0)
+  const [step, setStep] = useState(0)
+  const [ready, setReady] = useState(false)
+  const [reduced, setReduced] = useState(false)
+  const [geo, setGeo] = useState({ cx: 0, cy: 0, s: 1, w: 0, h: 0 })
 
-  // Avancement du défilement dans la section (0 → 1)
+  useEffect(() => {
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
+  // Épinglage + timeline liée au défilement
   useEffect(() => {
     if (reduced) {
-      setProgress(1)
+      setStep(3)
+      setReady(true)
       return
     }
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const el = sectionRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const total = el.offsetHeight - window.innerHeight
-      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0
-      progressRef.current = p
-      setProgress(p)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
+    gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin)
+    const ctx = gsap.context(() => {
+      const outline = gsap.utils.toArray<SVGElement>('[data-outline]')
+      gsap.set(outline, { drawSVG: '0%' })
+      gsap.set('[data-visor]', { opacity: 0 })
+      gsap.set('[data-glow]', { opacity: 0 })
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: '+=340%',
+          pin: stageRef.current,
+          scrub: 0.6,
+          onUpdate: (self) => {
+            const p = self.progress
+            progress.current = p
+            setStep(p < 0.25 ? 0 : p < 0.48 ? 1 : p < 0.72 ? 2 : 3)
+            setReady(p > 0.9)
+          },
+        },
+      })
+      tl.to({}, { duration: 0.42 })
+        .to('[data-visor]', { opacity: 1, duration: 0.12 }, 0.4)
+        .to(outline, { drawSVG: '100%', duration: 0.26, stagger: 0.012, ease: 'power2.inOut' }, 0.62)
+        .to('[data-glow]', { opacity: 1, duration: 0.06 }, 0.88)
+        .to({}, { duration: 0.06 })
+    }, sectionRef)
+    return () => ctx.revert()
   }, [reduced])
 
-  // Pluie de chiffres binaires + ligne de balayage
+  // Canvas : fil, flux de chiffres, chiffres de l'agent, liens vers les outils
   useEffect(() => {
-    if (reduced) return
     const canvas = canvasRef.current
-    const ctx = canvas?.getContext('2d')
-    if (!canvas || !ctx) return
+    const c = canvas?.getContext('2d')
+    if (!canvas || !c) return
+    let W = 0
+    let H = 0
+    let cx = 0
+    let cy = 0
+    let s = 1
+    let particles: Particle[] = []
+    let stream: Bit[] = []
     let raf = 0
     let running = false
-    let cols: number[] = []
-    const FS = 14
-    const resize = () => {
+    const FS = 9
+    const targets = robotTargets()
+
+    const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const { width, height } = canvas.getBoundingClientRect()
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      cols = Array.from({ length: Math.ceil(width / FS) }, () => Math.random() * -40)
+      W = canvas.clientWidth
+      H = canvas.clientHeight
+      canvas.width = W * dpr
+      canvas.height = H * dpr
+      c.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const mobile = W < 1024
+      s = mobile ? Math.min(W / 520, (H * 0.5) / BH) : Math.min(H / 880, 1.05)
+      cx = mobile ? W / 2 : W * 0.66
+      cy = mobile ? H * 0.64 : H * 0.47
+      particles = targets.map((t, i) => ({
+        x: cx + (t.bx - BW / 2) * s,
+        y: cy + (t.by - BH / 2) * s,
+        glow: t.glow,
+        k: i / targets.length,
+        off: Math.random() * W * 1.5,
+        sp: 0.6 + Math.random() * 0.9,
+        lane: (Math.random() - 0.5) * 26,
+        d: Math.random() < 0.5 ? '0' : '1',
+      }))
+      stream = Array.from({ length: mobile ? 380 : 900 }, () => ({
+        off: Math.random() * W * 1.5,
+        sp: 0.7 + Math.random(),
+        lane: (Math.random() - 0.5) * 32,
+        r: Math.random(),
+        d: '0',
+      }))
+      setGeo({ cx, cy, s, w: W, h: H })
     }
+    const lineY = (x: number, t: number) => H * 0.88 + Math.sin(x * 0.008 + t * 0.0016) * 22 + Math.sin(x * 0.021 - t * 0.001) * 8
+
     const draw = (t: number) => {
-      const { width, height } = canvas.getBoundingClientRect()
-      const p = progressRef.current
-      // traîne : on efface partiellement pour laisser un sillage
-      ctx.fillStyle = 'rgba(20, 22, 27, 0.22)'
-      ctx.fillRect(0, 0, width, height)
-      ctx.font = `600 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
-      const speed = 0.55 + p * 1.6 // plus on avance, plus ça « code » vite
-      const density = 0.35 + p * 0.65
-      for (let i = 0; i < cols.length; i++) {
-        if (Math.random() > density) continue
-        const y = cols[i] * FS
-        const bright = Math.random() < 0.08
-        ctx.fillStyle = bright ? 'rgba(170, 210, 255, 0.95)' : `rgba(75, 151, 243, ${0.25 + Math.random() * 0.45})`
-        ctx.fillText(Math.random() < 0.5 ? '0' : '1', i * FS, y)
-        cols[i] += speed
-        if (y > height && Math.random() > 0.97) cols[i] = Math.random() * -10
+      const P = reduced ? 1 : progress.current
+      c.clearRect(0, 0, W, H)
+      const build = clamp((P - 0.04) / 0.66)
+      const line = clamp((P - 0.62) / 0.26)
+
+      const halo = c.createRadialGradient(cx, cy, 0, cx, cy, 420 * s + 120)
+      halo.addColorStop(0, `rgba(75,151,243,${0.04 + P * 0.16})`)
+      halo.addColorStop(1, 'rgba(75,151,243,0)')
+      c.fillStyle = halo
+      c.fillRect(0, 0, W, H)
+
+      // le fil, et le point lumineux qui le parcourt de gauche à droite
+      c.beginPath()
+      for (let x = 0; x <= W; x += 8) {
+        const y = lineY(x, t)
+        if (x) c.lineTo(x, y)
+        else c.moveTo(x, y)
       }
-      // ligne de balayage continue, de gauche à droite puis retour
-      const x = ((Math.sin(t / 900) + 1) / 2) * width
-      const grad = ctx.createLinearGradient(x - 60, 0, x + 60, 0)
-      grad.addColorStop(0, 'rgba(75,151,243,0)')
-      grad.addColorStop(0.5, 'rgba(75,151,243,0.18)')
-      grad.addColorStop(1, 'rgba(75,151,243,0)')
-      ctx.fillStyle = grad
-      ctx.fillRect(x - 60, 0, 120, height)
-      ctx.fillStyle = 'rgba(160, 205, 255, 0.9)'
-      ctx.fillRect(x - 1, 0, 2, height)
-      raf = requestAnimationFrame(draw)
+      c.strokeStyle = `rgba(75,151,243,${0.45 + P * 0.3})`
+      c.lineWidth = 1.5
+      c.shadowColor = '#4b97f3'
+      c.shadowBlur = 10
+      c.stroke()
+      c.shadowBlur = 0
+      const sx = ((Math.sin(t / 850) + 1) / 2) * W
+      const sy = lineY(sx, t)
+      const sg = c.createRadialGradient(sx, sy, 0, sx, sy, 46)
+      sg.addColorStop(0, 'rgba(120,180,255,.4)')
+      sg.addColorStop(1, 'rgba(120,180,255,0)')
+      c.fillStyle = sg
+      c.fillRect(sx - 46, sy - 46, 92, 92)
+      c.fillStyle = '#d6ecff'
+      c.beginPath()
+      c.arc(sx, sy, 3.5, 0, 7)
+      c.fill()
+
+      // flux de chiffres, de plus en plus dense et rapide
+      c.font = `700 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      const visible = 0.18 + 0.82 * clamp(P / 0.7)
+      for (const q of stream) {
+        if (q.r > visible) continue
+        const x = ((q.off + t * (0.38 + P * 0.5) * q.sp) % (W + 60)) - 30
+        if (Math.random() < 0.35) q.d = Math.random() < 0.5 ? '0' : '1'
+        c.fillStyle = `rgba(75,151,243,${0.18 + 0.3 * q.r * (1 - line * 0.6)})`
+        c.fillText(q.d, x, lineY(x, t) + q.lane)
+      }
+
+      // liens vers les outils (étape 3)
+      const eco = ease(clamp((P - 0.48) / 0.22))
+      if (eco > 0) {
+        const r = 300 * s + (W < 1024 ? 24 : 80)
+        TOOLS.forEach((_, i) => {
+          const nx = cx + Math.cos(toolAngle(i)) * r * 1.18
+          const ny = cy + Math.sin(toolAngle(i)) * r * 0.92
+          const local = clamp(eco * 1.4 - i * 0.12)
+          if (local <= 0) return
+          const reach = 1 - (235 * s) / Math.hypot(cx - nx, cy - ny)
+          c.setLineDash([2, 5])
+          c.strokeStyle = `rgba(75,151,243,${0.7 * local})`
+          c.lineWidth = 1.4
+          c.beginPath()
+          c.moveTo(nx, ny)
+          c.lineTo(nx + (cx - nx) * local * reach, ny + (cy - ny) * local * reach)
+          c.stroke()
+          c.setLineDash([])
+        })
+      }
+
+      // les chiffres de l'agent : ils quittent le fil, se placent, puis s'effacent dans le tracé continu
+      for (const p of particles) {
+        const local = ease(clamp((build - p.k * 0.9) / 0.1))
+        const lx = ((p.off + t * 0.38 * p.sp) % (W + 60)) - 30
+        const ly = lineY(lx, t) + p.lane * (1 - local)
+        if (local < 1 && Math.random() < 0.3) p.d = Math.random() < 0.5 ? '0' : '1'
+        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : 0.16 + local * 0.55
+        a *= 1 - line * (p.glow ? 0.4 : 0.72)
+        c.fillStyle = p.glow && local >= 1 ? `rgba(130,235,255,${a})` : `rgba(110,175,255,${a})`
+        c.fillText(p.d, lx + (p.x - lx) * local, ly + (p.y - ly) * local)
+      }
+      if (running) raf = requestAnimationFrame(draw)
     }
-    const start = () => {
-      if (running) return
-      running = true
-      raf = requestAnimationFrame(draw)
+
+    layout()
+    window.addEventListener('resize', layout)
+    if (reduced) {
+      draw(0)
+      return () => window.removeEventListener('resize', layout)
     }
-    const stop = () => {
-      running = false
-      cancelAnimationFrame(raf)
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    // n'anime que lorsque la section est à l'écran
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()))
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) {
+        running = true
+        raf = requestAnimationFrame(draw)
+      } else if (!e.isIntersecting) {
+        running = false
+        cancelAnimationFrame(raf)
+      }
+    })
     if (sectionRef.current) io.observe(sectionRef.current)
     return () => {
-      stop()
+      running = false
+      cancelAnimationFrame(raf)
       io.disconnect()
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', layout)
     }
   }, [reduced])
 
-  const stepFloat = progress * STEPS.length
-  const active = Math.min(STEPS.length - 1, Math.floor(stepFloat))
-  const ready = reduced || progress > 0.8
-  const pct = Math.round(Math.min(1, progress / 0.8) * 100)
+  const outlineProps = {
+    'data-outline': '',
+    fill: 'none',
+    stroke: 'rgb(150 200 255)',
+    strokeWidth: 2.6,
+    strokeLinecap: 'round' as const,
+  }
+  const toolPos = (i: number) => {
+    const r = 300 * geo.s + (geo.w < 1024 ? 24 : 80)
+    return { left: geo.cx + Math.cos(toolAngle(i)) * r * 1.18, top: geo.cy + Math.sin(toolAngle(i)) * r * 0.92 }
+  }
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="agent-build-title"
-      className={cn('relative px-5', reduced ? 'py-24' : 'h-[380vh]')}
-    >
-      <div className={cn('mx-auto max-w-6xl', !reduced && 'sticky top-0 flex h-svh flex-col justify-center py-20')}>
-        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          {/* Étapes */}
-          <div>
-            <h2 id="agent-build-title" className="text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
+    <section ref={sectionRef} aria-labelledby="agent-build-title" className="relative">
+      <div ref={stageRef} className="relative h-svh overflow-hidden">
+        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />
+
+        {/* tracé continu du robot (DrawSVG), visière et lumières */}
+        <svg
+          aria-hidden
+          viewBox={`0 0 ${BW} ${BH}`}
+          className="pointer-events-none absolute"
+          style={{
+            left: geo.cx - (BW / 2) * geo.s,
+            top: geo.cy - (BH / 2) * geo.s,
+            width: BW * geo.s,
+            height: BH * geo.s,
+            filter: 'drop-shadow(0 0 8px rgb(90 168 255 / 0.7))',
+          }}
+        >
+          <rect data-visor="" x="104" y="84" width="232" height="124" rx="60" fill="rgb(8 12 20 / 0.88)" />
+          <g data-glow="" fill="rgb(120 230 255)" style={{ filter: 'drop-shadow(0 0 12px rgb(111 227 255))' }}>
+            <rect x="150" y="118" width="54" height="58" rx="27" />
+            <rect x="236" y="118" width="54" height="58" rx="27" />
+            <rect x="196" y="336" width="48" height="18" rx="9" />
+          </g>
+          <rect {...outlineProps} x="92" y="280" width="256" height="178" rx="74" strokeWidth={3.2} />
+          <rect {...outlineProps} x="186" y="254" width="68" height="26" rx="10" />
+          <rect {...outlineProps} x="62" y="28" width="316" height="226" rx="104" strokeWidth={3.2} />
+          <circle {...outlineProps} cx="56" cy="142" r="34" />
+          <circle {...outlineProps} cx="384" cy="142" r="34" />
+          <circle {...outlineProps} cx="56" cy="142" r="16" />
+          <circle {...outlineProps} cx="384" cy="142" r="16" />
+          <rect {...outlineProps} x="104" y="84" width="232" height="124" rx="60" />
+          <path {...outlineProps} d="M130 404 Q220 430 310 404" />
+          <rect {...outlineProps} x="196" y="336" width="48" height="18" rx="9" stroke="rgb(130 235 255)" />
+          <rect {...outlineProps} x="150" y="118" width="54" height="58" rx="27" stroke="rgb(130 235 255)" />
+          <rect {...outlineProps} x="236" y="118" width="54" height="58" rx="27" stroke="rgb(130 235 255)" />
+        </svg>
+
+        {/* les outils de l'écosystème */}
+        {TOOLS.map((t, i) => (
+          <span
+            key={t}
+            className={cn(
+              'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/60 bg-card/95 px-3.5 py-1.5 text-[13px] font-semibold text-blue-100 transition-opacity duration-500',
+              step >= 2 || ready ? 'opacity-100' : 'opacity-0',
+            )}
+            style={{ ...toolPos(i), transitionDelay: step >= 2 ? `${i * 120}ms` : '0ms' }}
+          >
+            {t}
+          </span>
+        ))}
+
+        {/* textes */}
+        <div className="relative mx-auto h-full max-w-6xl px-5 pt-[9svh] lg:pt-[14svh]">
+          <div className="max-w-md">
+            <p className="text-[13px] font-bold text-primary">{ready ? 'Agent prêt' : 'Construction de votre agent'}</p>
+            <h2 id="agent-build-title" className="mt-2 text-balance text-3xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
               Comment naît votre agent
             </h2>
-            <p className="mt-3 max-w-md text-muted-foreground max-lg:hidden">
-              Chaque agent est construit pour votre entreprise. Il ne ressemble à aucun autre.
-            </p>
-            <ol className="mt-6 lg:mt-10">
-              {STEPS.map((s, i) => {
-                const state = reduced || i < active || ready ? 'done' : i === active ? 'now' : 'todo'
+            <ol className="mt-6 lg:mt-8">
+              {STEPS.map((st, i) => {
+                const state = i < step || (ready && i < 3) ? 'done' : i === step ? 'now' : 'todo'
                 return (
                   <li
-                    key={s.title}
+                    key={st.title}
                     className={cn(
-                      'grid grid-cols-[28px_1fr] gap-3 border-l py-2.5 pl-4 transition-colors duration-500 lg:py-4',
-                      state === 'todo' ? 'border-border' : 'border-primary',
+                      'grid grid-cols-[26px_1fr] gap-3 border-l-2 py-2.5 pl-3.5 transition-[opacity,border-color] duration-500',
+                      state === 'todo' ? 'border-border opacity-40' : 'border-primary',
+                      state === 'done' && 'opacity-75',
+                      state !== 'now' && 'max-lg:hidden',
                     )}
                   >
                     <span
                       className={cn(
-                        'mt-0.5 flex size-6 items-center justify-center rounded-full text-xs font-bold transition-colors duration-500',
+                        'flex size-6 items-center justify-center rounded-full text-xs font-extrabold',
                         state === 'done' && 'bg-primary text-primary-foreground',
                         state === 'now' && 'bg-primary/20 text-primary ring-1 ring-primary',
                         state === 'todo' && 'bg-secondary text-muted-foreground',
                       )}
                     >
-                      {state === 'done' ? '✓' : i + 1}
+                      {i + 1}
                     </span>
-                    <div className={cn('transition-opacity duration-500', state === 'todo' ? 'opacity-45' : 'opacity-100')}>
-                      <h3 className="font-bold leading-snug md:text-lg">{s.title}</h3>
-                      <p
-                        className={cn(
-                          'text-sm leading-relaxed text-muted-foreground md:text-[15px]',
-                          state === 'now' || reduced ? 'mt-1 block' : 'max-lg:hidden lg:mt-1',
-                        )}
-                      >
-                        {s.desc}
-                      </p>
+                    <div>
+                      <h3 className="font-bold md:text-lg">{st.title}</h3>
+                      {state === 'now' && <p className="mt-1 text-sm leading-relaxed text-muted-foreground md:text-[15px]">{st.desc}</p>}
                     </div>
                   </li>
                 )
               })}
             </ol>
           </div>
+        </div>
 
-          {/* Console de construction puis discussion */}
-          <div className="relative h-[46svh] min-h-[320px] overflow-hidden rounded-3xl border border-border bg-[#14161b] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] lg:h-[520px]">
-            {!reduced && <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />}
-
-            {/* journal technique superposé */}
-            <div
-              className={cn(
-                'absolute inset-x-0 bottom-0 p-5 transition-opacity duration-700',
-                ready ? 'opacity-0' : 'opacity-100',
-              )}
-              aria-hidden={ready}
-            >
-              <div className="rounded-2xl border border-white/10 bg-[#14161b]/85 p-4 font-mono text-[13px] backdrop-blur-sm">
-                <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-                  <span>Construction de votre agent</span>
-                  <span className="tabular-nums text-primary">{pct} %</span>
-                </div>
-                <div className="mb-3 h-1 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${pct}%` }} />
-                </div>
-                <ul className="space-y-1">
-                  {STEPS.slice(0, active + 1)
-                    .flatMap((s) => s.log)
-                    .slice(-4)
-                    .map((line) => (
-                      <li key={line} className="flex items-center gap-2 text-foreground/85">
-                        <span className="text-emerald-400">›</span>
-                        {line}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* l'agent prend vie : interface de discussion */}
-            <div
-              className={cn(
-                'absolute inset-0 flex flex-col bg-[#14161b]/92 p-5 backdrop-blur-md transition-all duration-700',
-                ready ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
-              )}
-              aria-hidden={!ready}
-            >
-              <div className="flex items-center gap-3 border-b border-white/10 pb-3">
-                <span className="relative flex size-9 items-center justify-center rounded-full bg-primary font-extrabold text-primary-foreground">
-                  A
-                  <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[#14161b] bg-emerald-400" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold">Votre agent</p>
-                  <p className="text-xs text-emerald-400">En ligne</p>
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col justify-end gap-2.5 py-4">
-                {CHAT.map((m, i) => (
-                  <p
-                    key={i}
-                    className={cn(
-                      'max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-snug transition-all duration-500',
-                      m.me ? 'self-end rounded-br-md bg-primary text-primary-foreground' : 'self-start rounded-bl-md bg-white/[0.07]',
-                      ready ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
-                    )}
-                    style={{ transitionDelay: ready ? `${200 + i * 450}ms` : '0ms' }}
-                  >
-                    {m.text}
-                  </p>
-                ))}
-              </div>
-              <div className="flex h-11 items-center rounded-full border border-white/10 px-4 text-sm text-muted-foreground">
-                Écrire à votre agent…
-              </div>
-            </div>
-          </div>
+        {/* l'agent parle */}
+        <div
+          className={cn(
+            'absolute max-w-[260px] rounded-2xl rounded-bl-md border border-border bg-white/[0.08] px-3.5 py-3 text-[14.5px] leading-snug backdrop-blur-md transition-all duration-500',
+            ready ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
+          )}
+          style={geo.w < 1024 ? { left: 20, top: geo.h * 0.3 } : { left: geo.cx + 170 * geo.s, top: geo.cy - 330 * geo.s }}
+          aria-hidden={!ready}
+        >
+          <span className="mb-1 block text-xs font-bold text-emerald-400">Votre agent · en ligne</span>
+          Bonjour. Je connais vos prestations et votre façon d&apos;écrire. Par quoi on commence ?
         </div>
       </div>
     </section>
