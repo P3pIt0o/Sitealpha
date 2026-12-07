@@ -453,14 +453,14 @@ function Fiche(props: {
       )}
 
       <dl className="nt-infos">
-        <div><dt>Contact</dt><dd>{p.contact_nom ?? 'À trouver'}</dd></div>
-        <div><dt>Téléphone</dt><dd>{p.telephone ? <a href={tel(p.telephone)}>{p.telephone}</a> : '—'}</dd></div>
-        <div><dt>E-mail</dt><dd>{p.contact_email ?? '—'}</dd></div>
+        {p.contact_nom ? <div><dt>Contact</dt><dd>{p.contact_nom}</dd></div> : null}
+        <div><dt>Téléphone</dt><dd>{p.telephone ? <a href={tel(p.telephone)}>{p.telephone}</a> : <span className="nt-gris">Non affiché publiquement</span>}</dd></div>
+        <div><dt>E-mail</dt><dd>{p.contact_email || <span className="nt-gris">Non affiché publiquement</span>}</dd></div>
         <div><dt>Site</dt><dd>{p.site_web ? <a href={p.site_web} target="_blank" rel="noreferrer">{p.site_web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : '—'}</dd></div>
         <div><dt>Prochaine action</dt><dd>{majuscule(echeance(p.prochaine_action))}</dd></div>
-        <div><dt>Source</dt><dd>{p.source.split(/\s+et\s+|\s+/).filter(Boolean).map((x, i) => estUrl(x)
+        {(!p.site_web || !p.source.includes(p.site_web.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])) && <div><dt>Source</dt><dd>{p.source.split(/\s+et\s+|\s+/).filter(Boolean).map((x, i) => estUrl(x)
           ? <a key={i} href={x} target="_blank" rel="noreferrer">{x.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a>
-          : <span key={i}>{x} </span>)}</dd></div>
+          : <span key={i}>{x} </span>)}</dd></div>}
       </dl>
 
       {p.produits_conseilles?.length > 0 && (
@@ -490,7 +490,10 @@ function Fiche(props: {
       </div>
 
       {p.telephone && (
-        <a className="nt-appeler" href={tel(p.telephone)}>Appeler {p.contact_nom || p.entreprise}</a>
+        <a className="nt-appeler" href={tel(p.telephone)}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor" /></svg>
+          Appeler · {p.telephone}
+        </a>
       )}
 
       {emails.length > 0 && (

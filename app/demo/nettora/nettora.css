@@ -191,7 +191,8 @@ button.nt-tr:hover { background: rgba(13,115,80,.04); }
 .nt-hist small { color: var(--muted); font-size: 12.5px; grid-row: span 2; }
 .nt-hist span { color: var(--muted); }
 
-.nt-appeler { display: flex; align-items: center; justify-content: center; margin: 18px 24px 0; min-height: 50px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+.nt-gris { color: var(--muted); }
+.nt-appeler { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 24px 0; min-height: 50px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
 .nt-appeler:hover { background: #0a5f42; }
 
 /* Agent */
