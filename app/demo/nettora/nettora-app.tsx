@@ -75,6 +75,7 @@ const parPriorite = (a: Prospect, b: Prospect) =>
 // Un message n'est montré « envoyé » que si rien dans la base ne dit le contraire :
 // adresse manquante, ou note de l'agent demandant une relecture.
 function aRelire(e: Email, activites: Activite[]) {
+  if (e.sens === 'sortant' && e.statut === 'brouillon') return true
   if (e.sens !== 'sortant') return false
   if (e.statut !== 'envoyé' || !e.destinataire?.includes('@')) return true
   return activites.some((a) => a.prospect_id === e.prospect_id && a.type === 'note' &&
