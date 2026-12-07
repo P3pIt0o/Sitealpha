@@ -226,6 +226,56 @@ button.nt-tr:hover { background: rgba(13,115,80,.04); }
 .nt-agent-fab { display: none; }
 .nt-bottom { display: none; }
 
+
+/* Actions et avancement */
+.nt-btn-sec { flex: none; min-height: 44px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--line); background: var(--paper); font-weight: 650; font-size: 14px; transition: border-color .15s; }
+.nt-btn-sec:hover { border-color: var(--green); }
+.nt-pipe { margin-top: 22px; }
+.nt-pipe-bar { display: flex; gap: 3px; height: 10px; border-radius: 99px; overflow: hidden; background: var(--grey-soft); }
+.nt-pipe-bar span { display: block; min-width: 8px; transition: flex-grow .6s ease; }
+.nt-pipe-bar .s-new { background: #5b82d6; }
+.nt-pipe-bar .s-wait { background: #9aa39e; }
+.nt-pipe-bar .s-hot { background: #d99232; }
+.nt-pipe-bar .s-meet { background: #8a63c9; }
+.nt-pipe-bar .s-ok { background: var(--green); }
+.nt-pipe-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+.nt-pipe-leg button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; font-size: 13.5px; color: var(--muted); }
+.nt-pipe-leg button:hover { color: var(--ink); }
+.nt-pipe-leg b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nt-pipe-leg i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.nt-pipe-leg i.s-new { background: #5b82d6; } .nt-pipe-leg i.s-wait { background: #9aa39e; } .nt-pipe-leg i.s-hot { background: #d99232; }
+.nt-pipe-leg i.s-meet { background: #8a63c9; } .nt-pipe-leg i.s-ok { background: var(--green); }
+.nt-pipe + .nt-kpis { margin-top: 18px; }
+
+/* Lignes : appel en un geste, nouveautés */
+.nt-li { position: relative; display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.nt-li .nt-row { border-bottom: 0; flex: 1; min-width: 0; }
+.nt-li.neuf { animation: nt-flash 2.4s ease 1; }
+@keyframes nt-flash { 0% { background: #fff6dc; } 100% { background: transparent; } }
+.nt-call { flex: none; align-self: center; width: 46px; height: 46px; margin-right: 6px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
+.nt-call:hover { background: var(--green); color: #fff; }
+.nt-neuf { display: inline-block; margin-left: 8px; font-size: 11.5px; font-weight: 700; color: #8a5a00; background: #fff0c7; padding: 1px 7px; border-radius: 99px; vertical-align: 2px; }
+.nt-row-prod { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 4px; }
+.nt-dispo { display: flex; gap: 6px; flex-wrap: wrap; }
+.nt-dispo i { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--grey-soft); color: #9aa39e; text-decoration: line-through; }
+.nt-dispo i.oui { background: var(--green-soft); color: var(--green); text-decoration: none; }
+
+/* Fiche : e-mails dépliables */
+.nt-fmail { border: 1px solid var(--line); border-radius: 11px; margin-bottom: 8px; background: #fafbf9; }
+.nt-fmail summary { cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; list-style: none; }
+.nt-fmail summary::-webkit-details-marker { display: none; }
+.nt-fmail summary b { font-size: 14px; }
+.nt-fmail summary small { color: var(--muted); font-size: 12.5px; }
+.nt-fmail .nt-mail-corps { padding: 0 12px 12px; font-size: 14px; }
+
+/* Agent : bilan et travail en direct */
+.nt-msg p + p { margin-top: 8px; }
+.nt-bilan { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 650; color: var(--green); background: var(--green-soft); padding: 3px 9px; border-radius: 99px; }
+.nt-travail { display: flex; flex-direction: column; gap: 8px; max-width: 94%; }
+.nt-direct { display: grid; gap: 5px; border-top: 1px solid var(--line); padding-top: 8px; }
+.nt-direct li { font-size: 13px; color: var(--muted); line-height: 1.35; animation: nt-in .3s ease both; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nt-direct b { color: var(--ink); font-weight: 650; }
+
 /* Écran moyen : la fiche recouvre la zone centrale */
 @media (max-width: 1280px) {
   .nt-app { grid-template-columns: 210px minmax(0, 1fr) 340px; }
@@ -245,6 +295,10 @@ button.nt-tr:hover { background: rgba(13,115,80,.04); }
   .nt-kpis dd { font-size: 26px; }
   .nt-row { padding: 14px 4px; }
   .nt-row-side small { display: none; }
+  .nt-head { flex-direction: column; align-items: flex-start; }
+  .nt-kpis { display: none; }
+  .nt-pipe-leg { gap: 2px 12px; }
+  .nt-call { width: 48px; height: 48px; }
   .nt-tr { grid-template-columns: 1fr auto; }
   .nt-tr > span:nth-child(2), .nt-tr > span:nth-child(4) { display: none; }
   .nt-th { display: none; }

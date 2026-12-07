@@ -45,6 +45,27 @@ function dateCourte(d: string | null) {
   return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 }
 
+// « aujourd'hui », « demain », « dans 3 jours », « en retard de 2 jours »
+function echeance(d: string | null) {
+  if (!d) return '—'
+  const j = new Date(d.slice(0, 10) + 'T12:00:00')
+  const t = new Date()
+  t.setHours(12, 0, 0, 0)
+  const n = Math.round((j.getTime() - t.getTime()) / 86400000)
+  if (n === 0) return "aujourd'hui"
+  if (n === 1) return 'demain'
+  if (n === -1) return 'hier'
+  if (n < 0) return `en retard de ${-n} jours`
+  if (n < 7) return `dans ${n} jours`
+  return dateCourte(d)
+}
+
+const tel = (t: string) => `tel:${t.replace(/[^\d+]/g, '')}`
+const estUrl = (s: string) => /^https?:\/\//.test(s)
+const majuscule = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
+const RECENT_MS = 30 * 60 * 1000
+const PIPELINE = ['à contacter', 'contacté', 'à relancer', 'rendez-vous', 'client'] as const
+
 function lundiCourant() {
   const d = new Date()
   const jour = (d.getDay() + 6) % 7
@@ -102,7 +123,14 @@ export function NettoraApp({ initial }: { initial: Etat }) {
     }
   }, [prospects, etat.emails, lundi])
 
-  const aAppeler = prospects.filter((p) => p.statut === 'à relancer' || p.statut === 'à contacter').slice(0, 8)
+  const aAppeler = prospects
+    .filter((p) => p.statut === 'à relancer' || p.statut === 'à contacter')
+    .sort((a, b) =>
+      (a.statut === 'à relancer' ? 0 : 1) - (b.statut === 'à relancer' ? 0 : 1) ||
+      (a.prochaine_action ?? '9999').localeCompare(b.prochaine_action ?? '9999'))
+    .slice(0, 8)
+  const nomsProduits = (refs: string[]) => (refs ?? []).map((r) => produitsParRef.get(r)?.nom ?? r).join(', ')
+  const ouvrirFiltre = (s: string) => { setFiltre(s); setVue('prospects'); setSelId(null) }
 
   const liste = prospects.filter((p) => {
     if (filtre !== 'tous' && p.statut !== filtre) return false
@@ -166,7 +194,28 @@ export function NettoraApp({ initial }: { initial: Etat }) {
                     : 'Aucun appel prévu pour le moment. Demandez à votre agent de trouver de nouvelles entreprises.'}
                 </p>
               </div>
+              <button className="nt-btn-sec" onClick={() => { demanderAgent.current('Fais-moi le débrief : ce qui a été fait, les entreprises les plus chaudes et les prochaines actions.'); setAgentOuvert(true) }}>
+                Demander le débrief
+              </button>
             </header>
+
+            {prospects.length > 0 && (
+              <div className="nt-pipe" aria-label="Avancement des prospects">
+                <div className="nt-pipe-bar">
+                  {PIPELINE.map((s) => {
+                    const n = prospects.filter((p) => p.statut === s).length
+                    return n ? <span key={s} className={STATUT_CLASSE[s]} style={{ flexGrow: n }} title={`${s} : ${n}`} /> : null
+                  })}
+                </div>
+                <div className="nt-pipe-leg">
+                  {PIPELINE.map((s) => (
+                    <button key={s} onClick={() => ouvrirFiltre(s)}>
+                      <i className={STATUT_CLASSE[s]} aria-hidden />{majuscule(s)} <b>{prospects.filter((p) => p.statut === s).length}</b>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <dl className="nt-kpis">
               <div><dt>À appeler</dt><dd>{stats.aAppeler}</dd></div>
@@ -183,20 +232,23 @@ export function NettoraApp({ initial }: { initial: Etat }) {
                 ) : (
                   <ul className="nt-rows">
                     {aAppeler.map((p) => (
-                      <li key={p.id}>
+                      <li key={p.id} className={`nt-li ${maintenant - new Date(p.cree_le).getTime() < RECENT_MS ? 'neuf' : ''}`}>
                         <button className={`nt-row ${selId === p.id ? 'sel' : ''}`} onClick={() => ouvrirFiche(p.id)}>
                           <span className="nt-row-main">
-                            <b>{p.entreprise}</b>
-                            <small>{p.secteur} · {p.ville}</small>
+                            <b>{p.entreprise}{maintenant - new Date(p.cree_le).getTime() < RECENT_MS && <span className="nt-neuf">Nouveau</span>}</b>
+                            <small>{majuscule(p.secteur)} · {p.ville} · {echeance(p.prochaine_action)}</small>
                             {p.raison && <em>{p.raison}</em>}
+                            {p.produits_conseilles?.length > 0 && <span className="nt-row-prod">À proposer : {nomsProduits(p.produits_conseilles)}</span>}
                           </span>
                           <span className="nt-row-side">
                             <Statut s={p.statut} />
-                            {p.produits_conseilles?.length > 0 && (
-                              <small>{p.produits_conseilles.length} produit{p.produits_conseilles.length > 1 ? 's' : ''} à proposer</small>
-                            )}
                           </span>
                         </button>
+                        {p.telephone && (
+                          <a className="nt-call" href={tel(p.telephone)} aria-label={`Appeler ${p.entreprise}`}>
+                            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor" /></svg>
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -236,14 +288,17 @@ export function NettoraApp({ initial }: { initial: Etat }) {
             ) : (
               <div className="nt-table" role="table">
                 <div className="nt-tr nt-th" role="row">
-                  <span>Entreprise</span><span>Secteur</span><span>Statut</span><span>Prochaine action</span>
+                  <span>Entreprise</span><span>Contact</span><span>Statut</span><span>Prochaine action</span>
                 </div>
                 {liste.map((p) => (
                   <button key={p.id} className={`nt-tr ${selId === p.id ? 'sel' : ''}`} role="row" onClick={() => ouvrirFiche(p.id)}>
-                    <span><b>{p.entreprise}</b><small>{p.ville}</small></span>
-                    <span>{p.secteur}</span>
+                    <span><b>{p.entreprise}{maintenant - new Date(p.cree_le).getTime() < RECENT_MS && <span className="nt-neuf">Nouveau</span>}</b><small>{majuscule(p.secteur)} · {p.ville}</small></span>
+                    <span className="nt-dispo">
+                      <i className={p.telephone ? 'oui' : ''}>Tél.</i>
+                      <i className={p.contact_email ? 'oui' : ''}>E-mail</i>
+                    </span>
                     <span><Statut s={p.statut} /></span>
-                    <span>{dateCourte(p.prochaine_action)}</span>
+                    <span>{echeance(p.prochaine_action)}</span>
                   </button>
                 ))}
               </div>
@@ -386,11 +441,13 @@ function Fiche(props: {
 
       <dl className="nt-infos">
         <div><dt>Contact</dt><dd>{p.contact_nom ?? 'À trouver'}</dd></div>
-        <div><dt>Téléphone</dt><dd>{p.telephone ? <a href={`tel:${p.telephone.replace(/\s/g, '')}`}>{p.telephone}</a> : '—'}</dd></div>
+        <div><dt>Téléphone</dt><dd>{p.telephone ? <a href={tel(p.telephone)}>{p.telephone}</a> : '—'}</dd></div>
         <div><dt>E-mail</dt><dd>{p.contact_email ?? '—'}</dd></div>
         <div><dt>Site</dt><dd>{p.site_web ? <a href={p.site_web} target="_blank" rel="noreferrer">{p.site_web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : '—'}</dd></div>
-        <div><dt>Prochaine action</dt><dd>{dateCourte(p.prochaine_action)}</dd></div>
-        <div><dt>Source</dt><dd>{p.source}</dd></div>
+        <div><dt>Prochaine action</dt><dd>{majuscule(echeance(p.prochaine_action))}</dd></div>
+        <div><dt>Source</dt><dd>{p.source.split(/\s+et\s+|\s+/).filter(Boolean).map((x, i) => estUrl(x)
+          ? <a key={i} href={x} target="_blank" rel="noreferrer">{x.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a>
+          : <span key={i}>{x} </span>)}</dd></div>
       </dl>
 
       {p.produits_conseilles?.length > 0 && (
@@ -420,7 +477,19 @@ function Fiche(props: {
       </div>
 
       {p.telephone && (
-        <a className="nt-appeler" href={`tel:${p.telephone.replace(/\s/g, '')}`}>Appeler {p.contact_nom ?? p.entreprise}</a>
+        <a className="nt-appeler" href={tel(p.telephone)}>Appeler {p.contact_nom || p.entreprise}</a>
+      )}
+
+      {emails.length > 0 && (
+        <div className="nt-bloc">
+          <h3>E-mails</h3>
+          {emails.map((e) => (
+            <details key={e.id} className="nt-fmail">
+              <summary><b>{e.objet}</b><small>{e.sens === 'sortant' ? 'Envoyé' : 'Reçu'} {depuis(e.cree_le, maintenant)}</small></summary>
+              <div className="nt-mail-corps">{e.corps}</div>
+            </details>
+          ))}
+        </div>
       )}
 
       {(activites.length > 0 || emails.length > 0) && (
@@ -518,6 +587,18 @@ function Agent(props: {
   const champ = useRef<HTMLTextAreaElement>(null)
 
   const messages = etat.messages
+  // Bilan de chaque réponse : ce que l'agent a fait entre la demande et sa réponse.
+  const bilan = (i: number) => {
+    const fin = new Date(messages[i].cree_le).getTime()
+    let debut = 0
+    for (let k = i - 1; k >= 0; k--) if (messages[k].auteur === 'vous') { debut = new Date(messages[k].cree_le).getTime(); break }
+    if (!debut) return ''
+    const acts = etat.activites.filter((a) => { const t = new Date(a.cree_le).getTime(); return t >= debut && t <= fin + 5000 })
+    const fiches = acts.filter((a) => a.type === 'recherche' && a.prospect_id).length
+    const mails = acts.filter((a) => a.type === 'email_envoye').length
+    const parts = [fiches && `${fiches} fiche${fiches > 1 ? 's' : ''} créée${fiches > 1 ? 's' : ''}`, mails && `${mails} e-mail${mails > 1 ? 's' : ''} envoyé${mails > 1 ? 's' : ''}`].filter(Boolean)
+    return parts.join(' · ')
+  }
   const dernierAgent = [...messages].reverse().find((m) => m.auteur === 'agent')
   const dernierVous = [...messages].reverse().find((m) => m.auteur === 'vous')
   const travaille =
@@ -577,19 +658,30 @@ function Agent(props: {
               </div>
             </div>
           )}
-          {messages.map((m) => (
-            <div key={m.id} className={`nt-msg ${m.auteur === 'agent' ? 'ag' : 'me'}`}>
-              <p>{m.texte}</p>
-              <small>{m.canal === 'discord' ? 'Discord · ' : ''}{depuis(m.cree_le, maintenant)}</small>
-            </div>
-          ))}
+          {messages.map((m, i) => {
+            const b = m.auteur === 'agent' ? bilan(i) : ''
+            return (
+              <div key={m.id} className={`nt-msg ${m.auteur === 'agent' ? 'ag' : 'me'}`}>
+                {m.texte.split(/\n{2,}/).map((para, k) => <p key={k}>{para}</p>)}
+                {b && <span className="nt-bilan">{b}</span>}
+                <small>{m.canal === 'discord' ? 'Discord · ' : ''}{depuis(m.cree_le, maintenant)}</small>
+              </div>
+            )
+          })}
           {enAttente.map((m) => (
             <div key={m.t} className="nt-msg me envoi"><p>{m.texte}</p><small>Envoi…</small></div>
           ))}
           {travaille && (
-            <div className="nt-msg ag nt-ecrit" aria-live="polite">
-              <span /><span /><span />
-              <em>L&apos;agent travaille sur votre demande</em>
+            <div className="nt-msg ag nt-travail" aria-live="polite">
+              <div className="nt-ecrit"><span /><span /><span /><em>L&apos;agent travaille sur votre demande</em></div>
+              {dernierVous && (
+                <ul className="nt-direct">
+                  {etat.activites
+                    .filter((a) => new Date(a.cree_le) >= new Date(dernierVous.cree_le))
+                    .slice(0, 4)
+                    .map((a) => <li key={a.id}>{a.entreprise ? <b>{a.entreprise}</b> : null}{a.entreprise ? ' : ' : ''}{a.resume}</li>)}
+                </ul>
+              )}
             </div>
           )}
         </div>
