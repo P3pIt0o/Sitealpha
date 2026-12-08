@@ -196,7 +196,7 @@ export function AgentBuild() {
       c.fillRect(0, 0, W, H)
 
       // le fil : discret sur toute la hauteur, lumineux jusqu'à la tête qui descend avec le défilement
-      const head = H * (0.06 + 0.88 * clamp(P / 0.72))
+      const head = H * 0.94 * ease(clamp(P / 0.72))
       const tracer = (y0: number, y1: number) => {
         c.beginPath()
         for (let y = y0; y <= y1; y += 8) {
@@ -205,10 +205,6 @@ export function AgentBuild() {
           else c.lineTo(x, y)
         }
       }
-      tracer(0, H)
-      c.strokeStyle = 'rgba(75,151,243,0.14)'
-      c.lineWidth = 1
-      c.stroke()
       tracer(0, head)
       const grad = c.createLinearGradient(0, 0, 0, head)
       grad.addColorStop(0, 'rgba(75,151,243,0.05)')
@@ -223,12 +219,16 @@ export function AgentBuild() {
       const sg = c.createRadialGradient(hx, head, 0, hx, head, 42)
       sg.addColorStop(0, 'rgba(120,180,255,.45)')
       sg.addColorStop(1, 'rgba(120,180,255,0)')
+      // la tête n'apparaît qu'une fois le défilement commencé, en fondu
+      const tete = clamp(P / 0.04)
+      c.globalAlpha = tete
       c.fillStyle = sg
       c.fillRect(hx - 42, head - 42, 84, 84)
       c.fillStyle = '#d6ecff'
       c.beginPath()
       c.arc(hx, head, 3.5, 0, 7)
       c.fill()
+      c.globalAlpha = 1
 
       // flux de chiffres qui descend le fil, vif au-dessus de la tête, pâle en dessous
       c.font = `700 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
@@ -237,7 +237,9 @@ export function AgentBuild() {
       for (const q of stream) {
         const y = ((q.off + t * (0.12 + P * 0.25) * q.sp) % (H + 60)) - 30
         if (Math.random() < 0.3) q.d = Math.random() < 0.5 ? '0' : '1'
-        const vif = y < head ? 1 : 0.25
+        if (y > head) continue
+        // les chiffres s'estompent en remontant vers le haut du fil
+        const vif = 0.35 + 0.65 * clamp(1 - (head - y) / (H * 0.6))
         c.fillStyle = `rgba(75,151,243,${(0.12 + 0.4 * q.r) * vif * (1 - line * 0.5)})`
         c.fillText(q.d, lineX(y, t) + q.lane, y)
       }
@@ -266,6 +268,7 @@ export function AgentBuild() {
         const local = ease(clamp((build - p.k * 0.9) / 0.1))
         // avant de partir, le chiffre suit le fil ; il s'en détache au niveau de la tête lumineuse
         const ly = local > 0 ? head : ((p.off + t * 0.12 * p.sp) % (H + 60)) - 30
+        if (local <= 0 && ly > head) continue
         const lx = lineX(ly, t) + p.lane * (1 - local)
         if (local < 1 && Math.random() < 0.3) p.d = Math.random() < 0.5 ? '0' : '1'
         let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : local > 0 ? 0.3 + local * 0.5 : 0.1
@@ -315,7 +318,7 @@ export function AgentBuild() {
   return (
     <section ref={sectionRef} aria-labelledby="agent-build-title" className="relative">
       <div ref={stageRef} className="relative h-svh overflow-hidden">
-        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />
+        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,transparent,black_10%)]" />
 
         {/* tracé continu du robot (DrawSVG), visière et lumières */}
         <svg

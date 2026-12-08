@@ -89,7 +89,7 @@ export function OffreNoel({ className }: { className?: string }) {
   return (
     <section ref={ref} aria-labelledby="offre-noel-titre" className={cn('relative px-5 py-16 md:py-24', className)}>
       {/* fil vertical, dans le prolongement de celui de l'animation de l'agent */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-3 w-[2px] bg-[rgb(75_151_243/0.14)] lg:left-[max(12px,calc(50%-536px))]">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-3 w-[2px] bg-transparent lg:left-[max(12px,calc(50%-536px))]">
         <div
           className="absolute inset-x-0 top-0 bg-gradient-to-b from-[rgb(75_151_243/0.1)] to-[rgb(120_190_255)] shadow-[0_0_12px_rgb(75_151_243)]"
           style={{ height: `${p * 100}%` }}
