@@ -12,8 +12,9 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   if (!(await notificateurAutorise(req))) return NextResponse.json({ erreur: 'non autorisé' }, { status: 401 })
-  const { id } = (await req.json().catch(() => ({}))) as { id?: number }
-  if (!Number.isInteger(id)) return NextResponse.json({ erreur: 'id manquant' }, { status: 400 })
+  const brut = ((await req.json().catch(() => ({}))) as { id?: unknown }).id
+  const id = Number(brut)
+  if (!Number.isInteger(id) || id <= 0) return NextResponse.json({ erreur: 'id manquant' }, { status: 400 })
   await sql('UPDATE sa_rdv SET notifie = true WHERE id = $1', [id])
   return NextResponse.json({ ok: true })
 }
