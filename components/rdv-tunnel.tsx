@@ -24,7 +24,7 @@ function fichierAgenda(iso: string) {
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sitealpha//RDV//FR', 'BEGIN:VEVENT',
     `UID:${f(d)}@sitealpha.ch`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d)}`, `DTEND:${f(new Date(d.getTime() + 30 * 60000))}`,
-    'SUMMARY:Appel avec Clément Roig (Sitealpha)', 'DESCRIPTION:Appel de 30 minutes. Clément vous appelle au numéro indiqué.',
+    'SUMMARY:Appel avec Sitealpha', 'DESCRIPTION:Appel de 30 minutes. Nous vous appelons au numéro indiqué.',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n')
   return URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
@@ -124,7 +124,7 @@ export function RdvTunnel({ besoinInitial }: { besoinInitial?: string }) {
         </span>
         <h1 className="mt-6 text-balance text-3xl font-extrabold tracking-tight md:text-4xl">C’est réservé.</h1>
         <p className="mt-4 text-pretty text-muted-foreground">
-          Rendez-vous <b className="text-foreground">{libelle(creneau)}</b>. Je vous appelle
+          Rendez-vous <b className="text-foreground">{libelle(creneau)}</b>. Nous vous appelons
           {form.telephone ? ` au ${form.telephone}` : ''} à l’heure prévue. Pour toute question : 079 348 74 77.
         </p>
         <a
@@ -187,7 +187,7 @@ export function RdvTunnel({ besoinInitial }: { besoinInitial?: string }) {
             {jours === null ? (
               <p className="text-muted-foreground">Chargement des disponibilités…</p>
             ) : jours.length === 0 ? (
-              <p className="text-muted-foreground">L’agenda n’est pas disponible pour le moment. Appelez-moi au 079 348 74 77.</p>
+              <p className="text-muted-foreground">L’agenda n’est pas disponible pour le moment. Appelez-nous au 079 348 74 77.</p>
             ) : (
               <>
                 <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="tablist" aria-label="Jours">
@@ -257,7 +257,7 @@ export function RdvTunnel({ besoinInitial }: { besoinInitial?: string }) {
               <Champ id="email" label="E-mail">
                 <input id="email" type="email" required autoComplete="email" className={champ} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </Champ>
-              <Champ id="telephone" label="Téléphone (pour que je vous appelle)">
+              <Champ id="telephone" label="Téléphone (pour que nous vous appelions)">
                 <input id="telephone" type="tel" required autoComplete="tel" className={champ} value={form.telephone} onChange={(e) => setForm({ ...form, telephone: e.target.value })} />
               </Champ>
             </div>

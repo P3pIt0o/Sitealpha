@@ -30,15 +30,15 @@ export function About() {
             <p className="mt-6 text-pretty leading-relaxed text-muted-foreground">
               SiteAlpha est une agence web basée à Genève, spécialisée dans la
               création de sites vitrines et e-commerce sur mesure pour les PME et
-              indépendants de Suisse romande. Passionné par le web, je conçois et
-              développe chaque site à la main pour un résultat unique et
+              indépendants de Suisse romande. Passionnés par le web, nous concevons et
+              développons chaque site à la main pour un résultat unique et
               performant.
             </p>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Mon objectif&nbsp;: des sites soignés, rapides et optimisés pour le
+              Notre objectif&nbsp;: des sites soignés, rapides et optimisés pour le
               référencement Google, avec le même niveau d&apos;exigence sur chaque
-              projet — du concept d&apos;études à ma première réalisation en
-              ligne, Itinea.
+              projet — des premiers projets à nos plateformes en ligne
+              comme DetailFlow.
             </p>
           </Reveal>
 

@@ -125,8 +125,8 @@ export default function AgentsIaPage() {
                 style={{ animationDelay: '0.12s' }}
               >
                 Un agent IA prend en charge les tâches répétitives de votre entreprise : il publie vos contenus, répond
-                à vos clients, relance, prépare vos devis et vous fait un point chaque semaine. Je le conçois pour votre
-                métier, je l&apos;installe et je le suis toute l&apos;année.
+                à vos clients, relance, prépare vos devis et vous fait un point chaque semaine. Nous le concevons pour votre
+                métier, nous l&apos;installons et nous le suivons toute l&apos;année.
               </p>
               <div className="hero-enter mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.24s' }}>
                 <a
@@ -237,10 +237,10 @@ export default function AgentsIaPage() {
           <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="border-l-[3px] border-primary py-1 pl-6">
               <p className="text-xl font-semibold leading-snug tracking-tight md:text-2xl">
-                Mes propres agents tournent tous les jours : ils gèrent mes publications, suivent mes statistiques et
-                développent mes logiciels.
+                Nos propres agents tournent tous les jours : ils gèrent nos publications, suivent nos statistiques et
+                développent nos logiciels.
               </p>
-              <p className="mt-4 text-sm text-muted-foreground">Je vous installe la même chose, adaptée à votre métier.</p>
+              <p className="mt-4 text-sm text-muted-foreground">Nous vous installons la même chose, adaptée à votre métier.</p>
             </Reveal>
             <Reveal delay={100}>
               <h2 id="deroule" className="mb-6 text-2xl font-extrabold tracking-tight md:text-3xl">
@@ -295,7 +295,7 @@ export default function AgentsIaPage() {
               Quelles tâches aimeriez-vous ne plus faire vous-même ?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Racontez-moi votre semaine type. En 30 minutes, on voit ensemble ce qu&apos;un agent IA peut prendre en
+              Racontez-nous votre semaine type. En 30 minutes, on voit ensemble ce qu&apos;un agent IA peut prendre en
               charge chez vous.
             </p>
             <a

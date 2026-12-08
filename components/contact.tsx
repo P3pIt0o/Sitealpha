@@ -30,7 +30,7 @@ export function Contact() {
                 Un projet en tête&nbsp;? Parlons-en.
               </h2>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                Décrivez votre idée en quelques mots. Je reviens vers vous pour
+                Décrivez votre idée en quelques mots. Nous revenons vers vous pour
                 définir ensemble le site qui vous ressemble.
               </p>
             </div>
@@ -68,7 +68,7 @@ export function Contact() {
                     id="message"
                     required
                     rows={4}
-                    placeholder="Parlez-moi de votre projet…"
+                    placeholder="Parlez-nous de votre projet…"
                     className="resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </div>

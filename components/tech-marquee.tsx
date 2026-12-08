@@ -18,7 +18,7 @@ export function TechMarquee() {
       className="border-y border-border py-8"
     >
       <p className="mb-6 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
-        Les outils que j&apos;utilise au quotidien
+        Les outils que nous utilisons au quotidien
       </p>
       <div className="marquee-mask relative flex overflow-hidden">
         <div className="animate-marquee flex shrink-0 items-center gap-12 pr-12">

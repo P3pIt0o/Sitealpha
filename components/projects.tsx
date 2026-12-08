@@ -44,7 +44,7 @@ const projects: Project[] = [
     title: 'Maison Verde',
     category: 'Restaurant · Site vitrine',
     description:
-      "Site vitrine pour un restaurant fictif : menu, galerie et module de réservation. Réalisé dans le cadre de mes études pour travailler l'ambiance et la mise en page.",
+      "Site vitrine pour un restaurant fictif : menu, galerie et module de réservation. Réalisé pour travailler l'ambiance et la mise en page.",
     image: '/projects/restaurant.png',
     tags: ['Design', 'Responsive'],
     tagline: "Projet d'études",
@@ -84,13 +84,13 @@ export function Projects() {
       <div className="mx-auto max-w-6xl">
         <Reveal className="max-w-2xl">
           <span className="text-sm font-semibold text-primary">
-            Mes réalisations
+            Nos réalisations
           </span>
           <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
-            Des projets nés pendant mon parcours
+            Des projets concrets, en ligne et en cours
           </h2>
           <p className="mt-4 text-pretty text-muted-foreground">
-            Un aperçu de ce que je construis. DetailFlow et Itinea sont des
+            Un aperçu de ce que nous construisons. DetailFlow et Itinea sont des
             projets réels en ligne&nbsp;; les autres sont des projets
             d&apos;études et personnels réalisés pour progresser.
           </p>

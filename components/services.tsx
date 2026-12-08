@@ -173,7 +173,7 @@ export function Services() {
       <div className="mx-auto max-w-6xl">
         <Reveal className="max-w-2xl">
           <span className="text-sm font-semibold text-primary">
-            Ce que je propose
+            Ce que nous proposons
           </span>
           <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
             Des solutions web adaptées à chaque projet

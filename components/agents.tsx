@@ -118,7 +118,7 @@ export function Agents() {
               Un agent IA qui s&apos;occupe du répétitif. Vous gardez la main sur le reste.
             </h2>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-              Je conçois des agents IA sur mesure pour les entreprises de Genève, de Suisse romande et de France. Ils
+              Nous concevons des agents IA sur mesure pour les entreprises de Genève, de Suisse romande et de France. Ils
               publient vos contenus, relancent vos clients, préparent vos devis et vous font un point chaque semaine.
               Vous validez, ils exécutent.
             </p>
@@ -150,10 +150,10 @@ export function Agents() {
         <div className="mt-16 grid items-start gap-12 md:mt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal className="border-l-[3px] border-primary py-1 pl-6">
             <p className="text-xl font-semibold leading-snug tracking-tight md:text-2xl">
-              Mes propres agents tournent tous les jours : ils gèrent mes publications, suivent mes statistiques et
-              développent mes logiciels.
+              Nos propres agents tournent tous les jours : ils gèrent nos publications, suivent nos statistiques et
+              développent nos logiciels.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">Je vous installe la même chose, adaptée à votre métier.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Nous vous installons la même chose, adaptée à votre métier.</p>
           </Reveal>
           <Reveal delay={100}>
             <AgentSteps />

@@ -22,8 +22,8 @@ export const agentCapabilities: AgentCapability[] = [
 
 export const agentSteps = [
   { title: 'Un appel de 30 minutes', desc: "On regarde ce qui vous prend du temps chaque semaine et ce que l'agent peut prendre en charge." },
-  { title: 'Votre agent sur mesure', desc: 'Je le construis et le branche sur vos outils : réseaux, messagerie, agenda, documents.' },
-  { title: "Un suivi toute l'année", desc: "Je l'ajuste avec vous, il apprend de vos retours et gagne en autonomie." },
+  { title: 'Votre agent sur mesure', desc: 'Nous le construisons et le branchons sur vos outils : réseaux, messagerie, agenda, documents.' },
+  { title: "Un suivi toute l'année", desc: "Nous l'ajustons avec vous, il apprend de vos retours et gagne en autonomie." },
 ]
 
 export const agentFaq = [
@@ -37,7 +37,7 @@ export const agentFaq = [
   },
   {
     q: "Faut-il des compétences techniques pour utiliser un agent IA ?",
-    a: "Non. Je conçois, installe et règle l'agent pour vous. Au quotidien, vous échangez avec lui en langage naturel et vous validez ce qu'il propose, depuis votre téléphone.",
+    a: "Non. Nous concevons, installons et réglons l'agent pour vous. Au quotidien, vous échangez avec lui en langage naturel et vous validez ce qu'il propose, depuis votre téléphone.",
   },
   {
     q: 'Mes données restent-elles confidentielles ?',
@@ -45,10 +45,10 @@ export const agentFaq = [
   },
   {
     q: 'Combien coûte un agent IA sur mesure ?',
-    a: "Le prix dépend des tâches confiées et des outils à connecter. Après un premier appel de 30 minutes, je vous fais une proposition claire, mise en place et suivi compris.",
+    a: "Le prix dépend des tâches confiées et des outils à connecter. Après un premier appel de 30 minutes, nous vous faisons une proposition claire, mise en place et suivi compris.",
   },
   {
     q: 'Travaillez-vous uniquement à Genève ?',
-    a: "Je suis basé dans le Grand Genève, côté Pays de Gex, et j'accompagne des entreprises à Genève, dans toute la Suisse romande, à Annecy et partout en France. La mise en place se fait à distance ; on peut aussi se voir sur place autour de Genève.",
+    a: "Nous sommes basés dans le Grand Genève, côté Pays de Gex, et nous accompagnons des entreprises à Genève, dans toute la Suisse romande, à Annecy et partout en France. La mise en place se fait à distance ; on peut aussi se voir sur place autour de Genève.",
   },
 ]

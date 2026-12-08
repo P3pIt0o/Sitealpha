@@ -59,7 +59,7 @@ export function Hero() {
           className="hero-enter mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
           style={{ animationDelay: '0.28s' }}
         >
-          Je crée des sites vitrines, des boutiques en ligne et des agents IA sur
+          Nous créons des sites vitrines, des boutiques en ligne et des agents IA sur
           mesure pour les PME et indépendants de Genève et de Suisse romande. Un
           site qui vous amène des clients, un agent qui vous rend du temps.
         </p>
@@ -73,7 +73,7 @@ export function Hero() {
             variant="primary"
             icon={<ArrowDown className="size-4" />}
           >
-            Voir mes projets
+            Voir nos projets
           </AnimatedButton>
           <AnimatedButton
             href="/rendez-vous?besoin=site"

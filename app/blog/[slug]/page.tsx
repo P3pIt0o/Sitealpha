@@ -211,8 +211,8 @@ export default async function ArticlePage({
             </h2>
             <p className="mx-auto mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
               {article.category === 'Agents IA'
-                ? 'Découvrez comment je conçois et suis des agents IA sur mesure, à Genève, en Suisse romande et en France.'
-                : 'Parlons-en. Je vous réponds personnellement et sans engagement.'}
+                ? 'Découvrez comment nous concevons et suivons des agents IA sur mesure, à Genève, en Suisse romande et en France.'
+                : 'Parlons-en. Nous vous répondons personnellement et sans engagement.'}
             </p>
             <Link
               href={article.category === 'Agents IA' ? '/agents-ia' : '/#contact'}
