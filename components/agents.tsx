@@ -2,6 +2,7 @@ import { ArrowRight, BarChart3, FileText, PenLine, RefreshCcw, type LucideIcon }
 import { Reveal } from '@/components/reveal'
 import { agentCapabilities, agentDay, agentSteps, type AgentCapability } from '@/content/agents'
 import { cn } from '@/lib/utils'
+import { CapaciteVisuel } from '@/components/capacite-visuel'
 
 const ICONS: Record<AgentCapability['key'], LucideIcon> = {
   content: PenLine,
@@ -65,11 +66,13 @@ export function AgentCapabilities() {
             delay={i * 80}
             className={cn('py-7 sm:pr-6', i > 0 && 'border-t border-border sm:border-t-0', i > 0 && 'lg:border-l lg:pl-6')}
           >
+            <div data-fil="zig" />
+            <CapaciteVisuel k={c.key} />
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
               <Icon className="size-5" aria-hidden />
             </span>
-            <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{c.desc}</p>
+            <h3 data-decode="" className="mt-4 text-lg font-bold">{c.title}</h3>
+            <p data-decode="" className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{c.desc}</p>
           </Reveal>
         )
       })}
@@ -82,11 +85,11 @@ export function AgentSteps() {
     <ol>
       {agentSteps.map((s, i) => (
         <li key={s.title} className="grid grid-cols-[44px_1fr] gap-4 border-b border-border py-5 first:pt-0">
-          <span className="flex size-8 items-center justify-center rounded-full border border-border text-sm font-bold text-primary">
+          <span data-fil="anneau" className="flex size-8 items-center justify-center rounded-full border border-border text-sm font-bold text-primary">
             {i + 1}
           </span>
           <div>
-            <h3 className="font-bold">{s.title}</h3>
+            <h3 data-decode="" className="font-bold">{s.title}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{s.desc}</p>
           </div>
         </li>
