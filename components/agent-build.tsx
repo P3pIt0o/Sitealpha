@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * « Comment naît votre agent » — section épinglée (ScrollTrigger) :
- * des 0 et des 1 filent sur un fil lumineux, quittent le fil et construisent le robot au fil du défilement,
+ * des 0 et des 1 descendent un fil vertical qui se remplit avec le défilement, le quittent et construisent le robot petit à petit,
  * puis son contour se dessine d'un trait continu (DrawSVG) pendant que les chiffres s'effacent.
  */
 
@@ -74,7 +74,7 @@ const toolAngle = (i: number) => -Math.PI / 2 + i * (Math.PI / 2) + Math.PI / 4
 const toolXY = (i: number, cx: number, cy: number, s: number, w: number) => {
   if (w && w < 640) {
     // téléphone : les quatre étiquettes en deux rangées sous le robot, sans le chevaucher ni sortir de l'écran
-    return { x: w * (i % 2 ? 0.72 : 0.28), y: cy + (BH / 2) * s + (i < 2 ? 30 : 74) }
+    return { x: w * (i % 2 ? 0.7 : 0.3) + 6, y: cy + (BH / 2) * s + (i < 2 ? 28 : 66) }
   }
   const r = 300 * s + (w < 1024 ? 24 : 80)
   const x = cx + Math.cos(toolAngle(i)) * r * 1.18
@@ -158,29 +158,30 @@ export function AgentBuild() {
       canvas.height = H * dpr
       c.setTransform(dpr, 0, 0, dpr, 0, 0)
       const mobile = W < 1024
-      s = mobile ? Math.min(W / 520, (H * 0.5) / BH) : Math.min(H / 880, 1.05)
-      cx = mobile ? W / 2 : W * 0.66
-      cy = mobile ? H * 0.64 : H * 0.47
+      s = mobile ? Math.min((W - 60) / 560, (H * 0.36) / BH) : Math.min(H / 960, 0.95)
+      cx = mobile ? W / 2 + 10 : W * 0.68
+      cy = mobile ? H * 0.6 : H * 0.5
       particles = targets.map((t, i) => ({
         x: cx + (t.bx - BW / 2) * s,
         y: cy + (t.by - BH / 2) * s,
         glow: t.glow,
         k: i / targets.length,
-        off: Math.random() * W * 1.5,
+        off: Math.random() * H * 1.5,
         sp: 0.6 + Math.random() * 0.9,
-        lane: (Math.random() - 0.5) * 26,
+        lane: (Math.random() - 0.5) * 14,
         d: Math.random() < 0.5 ? '0' : '1',
       }))
-      stream = Array.from({ length: mobile ? 380 : 900 }, () => ({
-        off: Math.random() * W * 1.5,
+      stream = Array.from({ length: mobile ? 260 : 520 }, () => ({
+        off: Math.random() * H * 1.5,
         sp: 0.7 + Math.random(),
-        lane: (Math.random() - 0.5) * 32,
+        lane: (Math.random() - 0.5) * 18,
         r: Math.random(),
         d: '0',
       }))
       setGeo({ cx, cy, s, w: W, h: H })
     }
-    const lineY = (x: number, t: number) => H * 0.88 + Math.sin(x * 0.008 + t * 0.0016) * 22 + Math.sin(x * 0.021 - t * 0.001) * 8
+    // fil vertical à gauche (téléphone) ou entre le texte et le robot (ordinateur), légèrement ondulant
+    const lineX = (y: number, t: number) => (W < 1024 ? 12 : W * 0.43) + Math.sin(y * 0.011 + t * 0.0016) * (W < 1024 ? 3 : 8)
 
     const draw = (t: number) => {
       const P = reduced ? 1 : progress.current
@@ -194,42 +195,51 @@ export function AgentBuild() {
       c.fillStyle = halo
       c.fillRect(0, 0, W, H)
 
-      // le fil, et le point lumineux qui le parcourt de gauche à droite
-      c.beginPath()
-      for (let x = 0; x <= W; x += 8) {
-        const y = lineY(x, t)
-        if (x) c.lineTo(x, y)
-        else c.moveTo(x, y)
+      // le fil : discret sur toute la hauteur, lumineux jusqu'à la tête qui descend avec le défilement
+      const head = H * (0.06 + 0.88 * clamp(P / 0.72))
+      const tracer = (y0: number, y1: number) => {
+        c.beginPath()
+        for (let y = y0; y <= y1; y += 8) {
+          const x = lineX(y, t)
+          if (y === y0) c.moveTo(x, y)
+          else c.lineTo(x, y)
+        }
       }
-      c.strokeStyle = `rgba(75,151,243,${0.45 + P * 0.3})`
-      c.lineWidth = 1.5
+      tracer(0, H)
+      c.strokeStyle = 'rgba(75,151,243,0.14)'
+      c.lineWidth = 1
+      c.stroke()
+      tracer(0, head)
+      const grad = c.createLinearGradient(0, 0, 0, head)
+      grad.addColorStop(0, 'rgba(75,151,243,0.05)')
+      grad.addColorStop(1, 'rgba(120,190,255,0.95)')
+      c.strokeStyle = grad
+      c.lineWidth = 2
       c.shadowColor = '#4b97f3'
-      c.shadowBlur = 10
+      c.shadowBlur = 12
       c.stroke()
       c.shadowBlur = 0
-      const sx = ((Math.sin(t / 850) + 1) / 2) * W
-      const sy = lineY(sx, t)
-      const sg = c.createRadialGradient(sx, sy, 0, sx, sy, 46)
-      sg.addColorStop(0, 'rgba(120,180,255,.4)')
+      const hx = lineX(head, t)
+      const sg = c.createRadialGradient(hx, head, 0, hx, head, 42)
+      sg.addColorStop(0, 'rgba(120,180,255,.45)')
       sg.addColorStop(1, 'rgba(120,180,255,0)')
       c.fillStyle = sg
-      c.fillRect(sx - 46, sy - 46, 92, 92)
+      c.fillRect(hx - 42, head - 42, 84, 84)
       c.fillStyle = '#d6ecff'
       c.beginPath()
-      c.arc(sx, sy, 3.5, 0, 7)
+      c.arc(hx, head, 3.5, 0, 7)
       c.fill()
 
-      // flux de chiffres, de plus en plus dense et rapide
+      // flux de chiffres qui descend le fil, vif au-dessus de la tête, pâle en dessous
       c.font = `700 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
       c.textAlign = 'center'
       c.textBaseline = 'middle'
-      const visible = 0.18 + 0.82 * clamp(P / 0.7)
       for (const q of stream) {
-        if (q.r > visible) continue
-        const x = ((q.off + t * (0.38 + P * 0.5) * q.sp) % (W + 60)) - 30
-        if (Math.random() < 0.35) q.d = Math.random() < 0.5 ? '0' : '1'
-        c.fillStyle = `rgba(75,151,243,${0.18 + 0.3 * q.r * (1 - line * 0.6)})`
-        c.fillText(q.d, x, lineY(x, t) + q.lane)
+        const y = ((q.off + t * (0.12 + P * 0.25) * q.sp) % (H + 60)) - 30
+        if (Math.random() < 0.3) q.d = Math.random() < 0.5 ? '0' : '1'
+        const vif = y < head ? 1 : 0.25
+        c.fillStyle = `rgba(75,151,243,${(0.12 + 0.4 * q.r) * vif * (1 - line * 0.5)})`
+        c.fillText(q.d, lineX(y, t) + q.lane, y)
       }
 
       // liens vers les outils (étape 3)
@@ -254,10 +264,11 @@ export function AgentBuild() {
       // les chiffres de l'agent : ils quittent le fil, se placent, puis s'effacent dans le tracé continu
       for (const p of particles) {
         const local = ease(clamp((build - p.k * 0.9) / 0.1))
-        const lx = ((p.off + t * 0.38 * p.sp) % (W + 60)) - 30
-        const ly = lineY(lx, t) + p.lane * (1 - local)
+        // avant de partir, le chiffre suit le fil ; il s'en détache au niveau de la tête lumineuse
+        const ly = local > 0 ? head : ((p.off + t * 0.12 * p.sp) % (H + 60)) - 30
+        const lx = lineX(ly, t) + p.lane * (1 - local)
         if (local < 1 && Math.random() < 0.3) p.d = Math.random() < 0.5 ? '0' : '1'
-        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : 0.16 + local * 0.55
+        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : local > 0 ? 0.3 + local * 0.5 : 0.1
         a *= 1 - line * (p.glow ? 0.4 : 0.72)
         c.fillStyle = p.glow && local >= 1 ? `rgba(130,235,255,${a})` : `rgba(110,175,255,${a})`
         c.fillText(p.d, lx + (p.x - lx) * local, ly + (p.y - ly) * local)
@@ -344,11 +355,12 @@ export function AgentBuild() {
           <span
             key={t}
             className={cn(
-              'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/60 bg-card/95 px-3.5 py-1.5 text-[13px] font-semibold text-blue-100 transition-opacity duration-500',
-              step >= 2 || ready ? 'opacity-100' : 'opacity-0',
+              'absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-[rgb(75_151_243/0.45)] bg-[rgb(10_20_38/0.75)] px-3 py-1.5 text-[12px] font-semibold text-blue-50 shadow-[0_0_24px_rgb(75_151_243/0.28)] backdrop-blur-md transition-[opacity,scale] duration-500 lg:px-3.5 lg:text-[13px]',
+              step >= 2 || ready ? 'scale-100 opacity-100' : 'scale-75 opacity-0',
             )}
             style={{ ...toolPos(i), transitionDelay: step >= 2 ? `${i * 120}ms` : '0ms' }}
           >
+            <span aria-hidden className={cn('size-1.5 rounded-full bg-emerald-400', ready && 'agent-dot')} />
             {t}
           </span>
         ))}
@@ -367,7 +379,7 @@ export function AgentBuild() {
                   <li
                     key={st.title}
                     className={cn(
-                      'grid grid-cols-[26px_1fr] gap-3 border-l-2 py-2.5 pl-3.5 transition-[opacity,border-color] duration-500',
+                      'grid grid-cols-[26px_1fr] gap-3 py-2.5 pl-5 lg:border-l-2 lg:pl-3.5 transition-[opacity,border-color] duration-500',
                       state === 'todo' ? 'border-border opacity-40' : 'border-primary',
                       state === 'done' && 'opacity-75',
                       state !== 'now' && 'max-lg:hidden',
