@@ -335,7 +335,7 @@ export function AgentBuild() {
             <h2 id="agent-build-title" className="mt-2 text-balance text-3xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
               Comment naît votre agent
             </h2>
-            <ol className="mt-6 lg:mt-8">
+            <ol className={cn('mt-6 transition-opacity duration-500 lg:mt-8', ready && 'max-lg:opacity-0')}>
               {STEPS.map((st, i) => {
                 const state = i < step || (ready && i < 3) ? 'done' : i === step ? 'now' : 'todo'
                 return (

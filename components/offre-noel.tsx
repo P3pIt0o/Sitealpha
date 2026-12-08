@@ -63,8 +63,8 @@ export function OffreNoel({ className }: { className?: string }) {
     gsap.registerPlugin(ScrollTrigger)
     const st = ScrollTrigger.create({
       trigger: ref.current,
-      start: 'top 85%',
-      end: 'bottom 75%',
+      start: 'top 55%',
+      end: 'bottom bottom',
       scrub: 0.4,
       onUpdate: (self) => setP(self.progress),
     })
