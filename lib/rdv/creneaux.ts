@@ -44,7 +44,7 @@ export function creneauxPossibles(maintenant = new Date()): { cle: string; titre
       const [hh, mm] = h.split(':').map(Number)
       const t = heureGeneve(g.y, g.m, g.d, hh, mm)
       if (t.getTime() - maintenant.getTime() < DELAI_MIN_MS) continue
-      out.push({ cle, titre, iso: t.toISOString(), heure: h.replace(':', ' h ').replace(' h 00', ' h') })
+      out.push({ cle, titre, iso: t.toISOString(), heure: h.replace(/^0/, '').replace(':', ' h ').replace(' h 00', ' h') })
       compte++
     }
     if (compte) jours++
