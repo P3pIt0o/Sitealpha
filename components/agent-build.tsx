@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * « Comment naît votre agent » — section épinglée (ScrollTrigger) :
- * des 0 et des 1 descendent un fil vertical qui se remplit avec le défilement, le quittent et construisent le robot petit à petit,
+ * des 0 et des 1 jaillissent d'un noyau lumineux au milieu de l'écran et construisent le robot chiffre par chiffre au fil du défilement,
  * puis son contour se dessine d'un trait continu (DrawSVG) pendant que les chiffres s'effacent.
  */
 
@@ -43,8 +43,7 @@ const path2d = (s: Shape) => {
   return p
 }
 
-type Particle = { x: number; y: number; glow: boolean; k: number; off: number; sp: number; lane: number; d: string }
-type Bit = { off: number; sp: number; lane: number; r: number; d: string }
+type Particle = { x: number; y: number; glow: boolean; k: number; ox: number; oy: number; d: string }
 
 function robotTargets(): { bx: number; by: number; glow: boolean }[] {
   const ctx = document.createElement('canvas').getContext('2d')
@@ -144,7 +143,6 @@ export function AgentBuild() {
     let cy = 0
     let s = 1
     let particles: Particle[] = []
-    let stream: Bit[] = []
     let raf = 0
     let running = false
     const FS = 9
@@ -166,23 +164,12 @@ export function AgentBuild() {
         y: cy + (t.by - BH / 2) * s,
         glow: t.glow,
         k: i / targets.length,
-        off: Math.random() * H * 1.5,
-        sp: 0.6 + Math.random() * 0.9,
-        lane: (Math.random() - 0.5) * 14,
+        ox: (Math.random() - 0.5) * 260 * (mobile ? 0.6 : 1),
+        oy: (Math.random() - 0.5) * 260 * (mobile ? 0.6 : 1),
         d: Math.random() < 0.5 ? '0' : '1',
-      }))
-      stream = Array.from({ length: mobile ? 260 : 520 }, () => ({
-        off: Math.random() * H * 1.5,
-        sp: 0.7 + Math.random(),
-        lane: (Math.random() - 0.5) * 18,
-        r: Math.random(),
-        d: '0',
       }))
       setGeo({ cx, cy, s, w: W, h: H })
     }
-    // fil vertical à gauche (téléphone) ou entre le texte et le robot (ordinateur), légèrement ondulant
-    const lineX = (y: number, t: number) => (W < 1024 ? 12 : W * 0.43) + Math.sin(y * 0.011 + t * 0.0016) * (W < 1024 ? 3 : 8)
-
     const draw = (t: number) => {
       const P = reduced ? 1 : progress.current
       c.clearRect(0, 0, W, H)
@@ -195,54 +182,25 @@ export function AgentBuild() {
       c.fillStyle = halo
       c.fillRect(0, 0, W, H)
 
-      // le fil : discret sur toute la hauteur, lumineux jusqu'à la tête qui descend avec le défilement
-      const head = H * 0.94 * ease(clamp(P / 0.72))
-      const tracer = (y0: number, y1: number) => {
+      // noyau lumineux au milieu de l'écran, d'où partent les chiffres
+      const sx = W / 2
+      const sy = H / 2
+      const noyau = clamp(P / 0.04) * (1 - clamp((build - 0.92) / 0.08))
+      if (noyau > 0) {
+        const pulse = 1 + Math.sin(t / 260) * 0.15
+        const g = c.createRadialGradient(sx, sy, 0, sx, sy, 60 * pulse)
+        g.addColorStop(0, `rgba(160,210,255,${0.55 * noyau})`)
+        g.addColorStop(1, 'rgba(75,151,243,0)')
+        c.fillStyle = g
+        c.fillRect(sx - 70, sy - 70, 140, 140)
+        c.fillStyle = `rgba(214,236,255,${noyau})`
         c.beginPath()
-        for (let y = y0; y <= y1; y += 8) {
-          const x = lineX(y, t)
-          if (y === y0) c.moveTo(x, y)
-          else c.lineTo(x, y)
-        }
+        c.arc(sx, sy, 3.2 * pulse, 0, 7)
+        c.fill()
       }
-      tracer(0, head)
-      const grad = c.createLinearGradient(0, 0, 0, head)
-      grad.addColorStop(0, 'rgba(75,151,243,0.05)')
-      grad.addColorStop(1, 'rgba(120,190,255,0.95)')
-      c.strokeStyle = grad
-      c.lineWidth = 2
-      c.shadowColor = '#4b97f3'
-      c.shadowBlur = 12
-      c.stroke()
-      c.shadowBlur = 0
-      const hx = lineX(head, t)
-      const sg = c.createRadialGradient(hx, head, 0, hx, head, 42)
-      sg.addColorStop(0, 'rgba(120,180,255,.45)')
-      sg.addColorStop(1, 'rgba(120,180,255,0)')
-      // la tête n'apparaît qu'une fois le défilement commencé, en fondu
-      const tete = clamp(P / 0.04)
-      c.globalAlpha = tete
-      c.fillStyle = sg
-      c.fillRect(hx - 42, head - 42, 84, 84)
-      c.fillStyle = '#d6ecff'
-      c.beginPath()
-      c.arc(hx, head, 3.5, 0, 7)
-      c.fill()
-      c.globalAlpha = 1
-
-      // flux de chiffres qui descend le fil, vif au-dessus de la tête, pâle en dessous
       c.font = `700 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
       c.textAlign = 'center'
       c.textBaseline = 'middle'
-      for (const q of stream) {
-        const y = ((q.off + t * (0.12 + P * 0.25) * q.sp) % (H + 60)) - 30
-        if (Math.random() < 0.3) q.d = Math.random() < 0.5 ? '0' : '1'
-        if (y > head) continue
-        // les chiffres s'estompent en remontant vers le haut du fil
-        const vif = 0.35 + 0.65 * clamp(1 - (head - y) / (H * 0.6))
-        c.fillStyle = `rgba(75,151,243,${(0.12 + 0.4 * q.r) * vif * (1 - line * 0.5)})`
-        c.fillText(q.d, lineX(y, t) + q.lane, y)
-      }
 
       // liens vers les outils (étape 3)
       const eco = ease(clamp((P - 0.48) / 0.22))
@@ -263,18 +221,20 @@ export function AgentBuild() {
         })
       }
 
-      // les chiffres de l'agent : ils quittent le fil, se placent, puis s'effacent dans le tracé continu
+      // les chiffres de l'agent : chacun part du noyau, sur une courbe qui lui est propre, et rejoint sa place
       for (const p of particles) {
-        const local = ease(clamp((build - p.k * 0.9) / 0.1))
-        // avant de partir, le chiffre suit le fil ; il s'en détache au niveau de la tête lumineuse
-        const ly = local > 0 ? head : ((p.off + t * 0.12 * p.sp) % (H + 60)) - 30
-        if (local <= 0 && ly > head) continue
-        const lx = lineX(ly, t) + p.lane * (1 - local)
+        const local = clamp((build - p.k * 0.9) / 0.1)
+        if (local <= 0) continue
+        const e = ease(local)
+        const qx = (sx + p.x) / 2 + p.ox
+        const qy = (sy + p.y) / 2 + p.oy
+        const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * qx + e * e * p.x
+        const y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * qy + e * e * p.y
         if (local < 1 && Math.random() < 0.3) p.d = Math.random() < 0.5 ? '0' : '1'
-        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : local > 0 ? 0.3 + local * 0.5 : 0.1
+        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : 0.35 + e * 0.45
         a *= 1 - line * (p.glow ? 0.4 : 0.72)
         c.fillStyle = p.glow && local >= 1 ? `rgba(130,235,255,${a})` : `rgba(110,175,255,${a})`
-        c.fillText(p.d, lx + (p.x - lx) * local, ly + (p.y - ly) * local)
+        c.fillText(p.d, x, y)
       }
       if (running) raf = requestAnimationFrame(draw)
     }
@@ -318,7 +278,7 @@ export function AgentBuild() {
   return (
     <section ref={sectionRef} aria-labelledby="agent-build-title" className="relative">
       <div ref={stageRef} className="relative h-svh overflow-hidden">
-        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,transparent,black_10%)]" />
+        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />
 
         {/* tracé continu du robot (DrawSVG), visière et lumières */}
         <svg
