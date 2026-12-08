@@ -70,6 +70,16 @@ function robotTargets(): { bx: number; by: number; glow: boolean }[] {
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (x: number) => 1 - Math.pow(1 - x, 3)
 const toolAngle = (i: number) => -Math.PI / 2 + i * (Math.PI / 2) + Math.PI / 4
+// position d'une étiquette d'outil, gardée entière dans l'écran (téléphone compris)
+const toolXY = (i: number, cx: number, cy: number, s: number, w: number) => {
+  if (w && w < 640) {
+    // téléphone : les quatre étiquettes en deux rangées sous le robot, sans le chevaucher ni sortir de l'écran
+    return { x: w * (i % 2 ? 0.72 : 0.28), y: cy + (BH / 2) * s + (i < 2 ? 30 : 74) }
+  }
+  const r = 300 * s + (w < 1024 ? 24 : 80)
+  const x = cx + Math.cos(toolAngle(i)) * r * 1.18
+  return { x: w ? clamp(x, 64, w - 64) : x, y: cy + Math.sin(toolAngle(i)) * r * 0.92 }
+}
 
 export function AgentBuild() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -225,10 +235,8 @@ export function AgentBuild() {
       // liens vers les outils (étape 3)
       const eco = ease(clamp((P - 0.48) / 0.22))
       if (eco > 0) {
-        const r = 300 * s + (W < 1024 ? 24 : 80)
         TOOLS.forEach((_, i) => {
-          const nx = cx + Math.cos(toolAngle(i)) * r * 1.18
-          const ny = cy + Math.sin(toolAngle(i)) * r * 0.92
+          const { x: nx, y: ny } = toolXY(i, cx, cy, s, W)
           const local = clamp(eco * 1.4 - i * 0.12)
           if (local <= 0) return
           const reach = 1 - (235 * s) / Math.hypot(cx - nx, cy - ny)
@@ -289,8 +297,8 @@ export function AgentBuild() {
     strokeLinecap: 'round' as const,
   }
   const toolPos = (i: number) => {
-    const r = 300 * geo.s + (geo.w < 1024 ? 24 : 80)
-    return { left: geo.cx + Math.cos(toolAngle(i)) * r * 1.18, top: geo.cy + Math.sin(toolAngle(i)) * r * 0.92 }
+    const { x, y } = toolXY(i, geo.cx, geo.cy, geo.s, geo.w)
+    return { left: x, top: y }
   }
 
   return (
