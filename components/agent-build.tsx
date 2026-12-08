@@ -55,13 +55,13 @@ function robotTargets(): { bx: number; by: number; glow: boolean }[] {
   const out: { bx: number; by: number; glow: boolean }[] = []
   for (let y = 0; y < BH; y += 6)
     for (let x = 0; x < BW; x += 6) {
-      const glow = inP('eyeL', x, y) || inP('eyeR', x, y) || inP('chest', x, y)
+      const glow = inP('eyeL', x, y) || inP('eyeR', x, y)
       const shell =
         (inP('head', x, y) && !inP('visor', x, y)) ||
         inP('earL', x, y) ||
         inP('earR', x, y) ||
         inP('neck', x, y) ||
-        (inP('body', x, y) && !inP('chest', x, y))
+        inP('body', x, y)
       if (glow || shell) out.push({ bx: x, by: y, glow })
     }
   // du bas vers le haut, les yeux et le voyant en dernier
@@ -362,7 +362,6 @@ export function AgentBuild() {
           <g data-glow="" fill="rgb(120 230 255)" style={{ filter: 'drop-shadow(0 0 12px rgb(111 227 255))' }}>
             <rect x="150" y="118" width="54" height="58" rx="27" />
             <rect x="236" y="118" width="54" height="58" rx="27" />
-            <rect x="196" y="336" width="48" height="18" rx="9" />
           </g>
           <rect {...outlineProps} x="92" y="280" width="256" height="178" rx="74" strokeWidth={3.2} />
           <rect {...outlineProps} x="186" y="254" width="68" height="26" rx="10" />
@@ -372,8 +371,6 @@ export function AgentBuild() {
           <circle {...outlineProps} cx="56" cy="142" r="16" />
           <circle {...outlineProps} cx="384" cy="142" r="16" />
           <rect {...outlineProps} x="104" y="84" width="232" height="124" rx="60" />
-          <path {...outlineProps} d="M130 404 Q220 430 310 404" />
-          <rect {...outlineProps} x="196" y="336" width="48" height="18" rx="9" stroke="rgb(130 235 255)" />
           <rect {...outlineProps} x="150" y="118" width="54" height="58" rx="27" stroke="rgb(130 235 255)" />
           <rect {...outlineProps} x="236" y="118" width="54" height="58" rx="27" stroke="rgb(130 235 255)" />
         </svg>
