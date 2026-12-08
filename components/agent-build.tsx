@@ -354,7 +354,7 @@ export function AgentBuild() {
         ))}
 
         {/* textes */}
-        <div className="relative mx-auto h-full max-w-6xl px-5 pt-[9svh] lg:pt-[14svh]">
+        <div className="relative mx-auto h-full max-w-6xl px-5 pt-[max(9svh,112px)] lg:pt-[max(14svh,128px)]">
           <div className="max-w-md">
             <p className="text-[13px] font-bold text-primary">{ready ? 'Agent prêt' : 'Construction de votre agent'}</p>
             <h2 id="agent-build-title" className="mt-2 text-balance text-3xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">

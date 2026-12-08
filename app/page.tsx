@@ -16,8 +16,8 @@ export default function Page() {
       <ScrollProgress />
       <SiteHeader />
       <main>
-        <Hero />
         <AgentBuild />
+        <Hero />
         <Agents />
         <TechMarquee />
         <Services />
