@@ -183,7 +183,9 @@ export function AgentBuild() {
       setGeo({ cx, cy, s, w: W, h: H })
     }
     // fil vertical à gauche (téléphone) ou entre le texte et le robot (ordinateur), légèrement ondulant
-    const lineX = (y: number, t: number) => (W < 1024 ? 12 : W * 0.43) + Math.sin(y * 0.011 + t * 0.0016) * (W < 1024 ? 3 : 8)
+    // l'ondulation s'éteint en bas de la section : le fil y rejoint exactement le fil conducteur de la suite de la page
+    const lineX = (y: number, t: number) =>
+      (W < 1024 ? 12 : W * 0.43) + Math.sin(y * 0.011 + t * 0.0016) * (W < 1024 ? 3 : 8) * clamp((H - y) / 140)
 
     const draw = (t: number) => {
       const P = reduced ? 1 : progress.current
@@ -198,7 +200,7 @@ export function AgentBuild() {
       c.fillRect(0, 0, W, H)
 
       // le fil : il n'apparaît qu'au défilement et descend jusqu'en bas ; sa tête lumineuse suit le doigt
-      const head = H * 0.96 * ease(clamp(P / 0.3))
+      const head = H * ease(clamp(P / 0.3))
       if (head > 1) {
         c.beginPath()
         for (let y = 0; y <= head; y += 8) {
@@ -206,6 +208,7 @@ export function AgentBuild() {
           if (y === 0) c.moveTo(x, y)
           else c.lineTo(x, y)
         }
+        c.lineTo(lineX(head, t), head)
         const grad = c.createLinearGradient(0, 0, 0, head)
         grad.addColorStop(0, 'rgba(75,151,243,0)')
         grad.addColorStop(1, 'rgba(120,190,255,0.95)')
@@ -216,6 +219,8 @@ export function AgentBuild() {
         c.stroke()
         c.shadowBlur = 0
         const hx = lineX(head, t)
+        // une fois le bas atteint, la tête passe le relais à celle du fil conducteur (pas de double tête)
+        if (head < H - 2) {
         const sg = c.createRadialGradient(hx, head, 0, hx, head, 40)
         sg.addColorStop(0, 'rgba(120,180,255,.45)')
         sg.addColorStop(1, 'rgba(120,180,255,0)')
@@ -225,6 +230,7 @@ export function AgentBuild() {
         c.beginPath()
         c.arc(hx, head, 3.5, 0, 7)
         c.fill()
+        }
       }
 
       // des chiffres descendent le long du fil, au-dessus de la tête seulement
