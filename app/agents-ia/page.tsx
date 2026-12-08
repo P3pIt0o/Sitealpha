@@ -235,7 +235,7 @@ export default function AgentsIaPage() {
         {/* Preuve + étapes */}
         <section aria-labelledby="deroule" className="px-5 py-16 md:py-24">
           <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-            <Reveal className="border-l-[3px] border-primary py-1 pl-6">
+            <Reveal className="py-1">
               <p className="text-xl font-semibold leading-snug tracking-tight md:text-2xl">
                 Nos propres agents tournent tous les jours : ils gèrent nos publications, suivent nos statistiques et
                 développent nos logiciels.
