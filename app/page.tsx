@@ -2,6 +2,7 @@ import { ScrollProgress } from '@/components/scroll-progress'
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
 import { Agents } from '@/components/agents'
+import { OffreNoel } from '@/components/offre-noel'
 import { AgentBuild } from '@/components/agent-build'
 import { TechMarquee } from '@/components/tech-marquee'
 import { Services } from '@/components/services'
@@ -18,6 +19,7 @@ export default function Page() {
       <main>
         <AgentBuild />
         <Hero />
+        <OffreNoel />
         <Agents />
         <TechMarquee />
         <Services />

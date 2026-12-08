@@ -143,6 +143,11 @@ export function RdvTunnel({ besoinInitial }: { besoinInitial?: string }) {
       <div className="mb-10">
         <p className="text-sm font-semibold text-primary">Appel de 30 minutes, gratuit et sans engagement</p>
         <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">Réservons votre appel</h1>
+        {besoin.includes('Noël') && (
+          <p className="mt-4 inline-flex rounded-full bg-[#d52b1e] px-4 py-1.5 text-sm font-bold text-white">
+            Offre de Noël : 1 490 € au lieu de 2 500 €, jusqu’au 31 décembre
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2"><Clock className="size-4" aria-hidden /> 30 minutes</span>
           <span className="inline-flex items-center gap-2"><Video className="size-4" aria-hidden /> Par téléphone ou en visio</span>

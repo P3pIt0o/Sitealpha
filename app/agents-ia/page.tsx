@@ -6,6 +6,7 @@ import { ScrollProgress } from '@/components/scroll-progress'
 import { Reveal } from '@/components/reveal'
 import { AgentCapabilities, AgentLog, AgentSteps } from '@/components/agents'
 import { AgentBuild } from '@/components/agent-build'
+import { OffreNoel } from '@/components/offre-noel'
 import { ArticleCard } from '@/components/blog/article-card'
 import { agentFaq } from '@/content/agents'
 import { articles, SITE_URL } from '@/content/blog'
@@ -148,6 +149,7 @@ export default function AgentsIaPage() {
         </section>
 
         <AgentBuild />
+        <OffreNoel />
 
         {/* Définition : réponse directe, utile pour Google et les moteurs IA */}
         <section aria-labelledby="definition" className="px-5 py-16 md:py-24">

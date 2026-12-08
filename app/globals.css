@@ -363,3 +363,16 @@
 @keyframes scroll-hint { 0% { transform: translateY(-6px); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(10px); opacity: 0 } }
 .scroll-hint { animation: scroll-hint 1.6s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none } }
+
+/* offre de Noël : chiffres du compte à rebours et flocons discrets */
+@keyframes noel-tic { from { transform: translateY(-30%); opacity: 0 } to { transform: none; opacity: 1 } }
+.noel-tic { display: inline-block; animation: noel-tic 0.35s ease-out }
+.noel-flocons {
+  background-image: radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1.5px), radial-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1.5px);
+  background-size: 120px 120px, 70px 70px;
+  background-position: 0 0, 35px 50px;
+  animation: noel-flocons 18s linear infinite;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+@keyframes noel-flocons { to { background-position: 0 240px, 35px 190px } }
+@media (prefers-reduced-motion: reduce) { .noel-tic, .noel-flocons { animation: none } }

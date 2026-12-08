@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/rendez-vous`, locale: 'fr_CH' },
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ besoin?: string }> }) {
-  const { besoin } = await searchParams
+export default async function Page({ searchParams }: { searchParams: Promise<{ besoin?: string; offre?: string }> }) {
+  const { besoin, offre } = await searchParams
   return (
     <>
       <SiteHeader />
       <main className="px-5 pb-24 pt-28 md:pt-36">
-        <RdvTunnel besoinInitial={besoin === 'agent' ? 'Un agent IA' : besoin === 'site' ? 'Un site internet' : undefined} />
+        <RdvTunnel besoinInitial={offre === 'noel' ? 'Un agent IA (offre de Noël)' : besoin === 'agent' ? 'Un agent IA' : besoin === 'site' ? 'Un site internet' : undefined} />
       </main>
       <SiteFooter />
     </>
