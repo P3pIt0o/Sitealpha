@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { articles, SITE_URL } from '@/content/blog'
+import { OUTILS } from '@/content/outils-agent'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    ...OUTILS.map((o) => ({ url: `${SITE_URL}/agents-ia/${o.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${SITE_URL}/rendez-vous`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     {
       url: `${SITE_URL}/blog`,

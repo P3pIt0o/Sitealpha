@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { slugOutil } from '@/content/outils-agent'
 
 /**
  * « Comment naît votre agent » — section épinglée (ScrollTrigger) :
@@ -75,7 +78,7 @@ const toolAngle = (i: number) => -Math.PI / 2 + i * (Math.PI / 2) + Math.PI / 4
 const toolXY = (i: number, cx: number, cy: number, s: number, w: number) => {
   if (w && w < 640) {
     // téléphone : les quatre étiquettes en deux rangées sous le robot, sans le chevaucher ni sortir de l'écran
-    return { x: w * (i % 2 ? 0.7 : 0.3) + 6, y: cy + (BH / 2) * s + (i < 2 ? 28 : 66) }
+    return { x: w * (i % 2 ? 0.7 : 0.3) + 6, y: cy + (BH / 2) * s + (i < 2 ? 34 : 92) }
   }
   const r = 300 * s + (w < 1024 ? 24 : 80)
   const x = cx + Math.cos(toolAngle(i)) * r * 1.18
@@ -376,19 +379,38 @@ export function AgentBuild() {
         </svg>
 
         {/* les outils de l'écosystème */}
-        {TOOLS.map((t, i) => (
-          <span
-            key={t}
-            className={cn(
-              'absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-[rgb(75_151_243/0.45)] bg-[rgb(10_20_38/0.75)] px-3 py-1.5 text-[12px] font-semibold text-blue-50 shadow-[0_0_24px_rgb(75_151_243/0.28)] backdrop-blur-md transition-[opacity,scale] duration-500 lg:px-3.5 lg:text-[13px]',
-              step >= 2 || ready ? 'scale-100 opacity-100' : 'scale-75 opacity-0',
-            )}
-            style={{ ...toolPos(i), transitionDelay: step >= 2 ? `${i * 120}ms` : '0ms' }}
-          >
-            <span aria-hidden className={cn('size-1.5 rounded-full bg-emerald-400', ready && 'agent-dot')} />
-            {t}
-          </span>
-        ))}
+        {TOOLS.map((t, i) => {
+          const visible = step >= 2 || ready
+          return (
+            <Link
+              key={t}
+              href={`/agents-ia/${slugOutil(t)}`}
+              aria-label={`${t} : ce que fait l'agent`}
+              tabIndex={visible ? 0 : -1}
+              className={cn(
+                'group absolute z-20 flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-[rgb(75_151_243/0.55)] bg-[rgb(10_20_38/0.8)] px-3.5 text-[13px] font-semibold text-blue-50 shadow-[0_0_24px_rgb(75_151_243/0.28)] backdrop-blur-md transition-[opacity,scale,border-color,background-color] duration-500 hover:border-[rgb(120_190_255)] hover:bg-[rgb(20_40_72/0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95 lg:px-4 lg:text-[14px]',
+                visible ? 'scale-100 opacity-100' : 'pointer-events-none scale-75 opacity-0',
+              )}
+              style={{ ...toolPos(i), transitionDelay: step >= 2 ? `${i * 120}ms` : '0ms' }}
+            >
+              <span aria-hidden className={cn('size-1.5 rounded-full bg-emerald-400', ready && 'agent-dot')} />
+              {t}
+              <ArrowUpRight aria-hidden className="size-3.5 text-blue-200/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          )
+        })}
+
+        {/* indication : les pastilles ouvrent une page dédiée */}
+        <p
+          aria-hidden
+          className={cn(
+            'pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap text-[12px] font-medium text-blue-100/75 transition-opacity duration-500 lg:text-[13px]',
+            ready ? 'opacity-100' : 'opacity-0',
+          )}
+          style={{ left: geo.w && geo.w < 640 ? geo.w / 2 : geo.cx, top: geo.cy + (BH / 2) * geo.s + (geo.w && geo.w < 640 ? 124 : 28) }}
+        >
+          Touchez un outil pour voir ce que fait l’agent
+        </p>
 
         {/* textes */}
         <div className="relative mx-auto h-full max-w-6xl px-5 pt-[max(9svh,112px)] lg:pt-[max(14svh,128px)]">
