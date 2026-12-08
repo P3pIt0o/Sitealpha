@@ -17,8 +17,8 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <Agents />
         <AgentBuild />
+        <Agents />
         <TechMarquee />
         <Services />
         <Projects />
