@@ -110,11 +110,11 @@ export function OffreNoel({ className }: { className?: string }) {
               <Decode texte="Offre de Noël, jusqu’au 31 décembre" r={r(0.02)} />
             </span>
             <h2 id="offre-noel-titre" className="mt-5 text-balance text-3xl font-extrabold leading-[1.08] tracking-tight md:text-5xl">
-              <Decode texte="Votre agent IA sur mesure, à prix de Noël" r={r(0.08)} />
+              <Decode texte="Un agent IA qui travaille à votre place, à prix de Noël" r={r(0.08)} />
             </h2>
             <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
               <Decode
-                texte="Commencez 2027 avec un agent qui publie, relance vos clients et prépare vos devis à votre place. L’offre s’arrête le 31 décembre à minuit."
+                texte="Pilotez votre IA, ne la subissez pas : il publie, relance vos clients et prépare vos devis, vous validez. L’offre s’arrête le 31 décembre à minuit."
                 r={r(0.18)}
               />
             </p>

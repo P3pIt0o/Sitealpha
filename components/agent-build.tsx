@@ -393,7 +393,7 @@ export function AgentBuild() {
         {/* textes */}
         <div className="relative mx-auto h-full max-w-6xl px-5 pt-[max(9svh,112px)] lg:pt-[max(14svh,128px)]">
           <div className="max-w-md">
-            <p className="text-[13px] font-bold text-primary">{ready ? 'Agent prêt' : 'Construction de votre agent'}</p>
+            <p className="text-[13px] font-bold text-primary">{ready ? 'Il travaille, vous gardez les commandes' : 'Un agent IA qui travaille à votre place'}</p>
             <h2 id="agent-build-title" className="mt-2 text-balance text-3xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
               Comment naît votre agent
             </h2>
@@ -441,7 +441,7 @@ export function AgentBuild() {
           aria-hidden={!ready}
         >
           <span className="mb-1 block text-xs font-bold text-emerald-400">Votre agent · en ligne</span>
-          Bonjour. Je connais vos prestations et votre façon d&apos;écrire. Par quoi on commence ?
+          Bonjour. Je m&apos;occupe des tâches répétitives, vous gardez la main. Par quoi on commence ?
         </div>
 
         {/* invitation à faire défiler, visible tant que la construction n'a pas commencé */}
