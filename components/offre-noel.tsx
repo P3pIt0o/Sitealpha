@@ -88,18 +88,7 @@ export function OffreNoel({ className }: { className?: string }) {
 
   return (
     <section ref={ref} aria-labelledby="offre-noel-titre" className={cn('relative px-5 py-16 md:py-24', className)}>
-      {/* fil vertical, dans le prolongement de celui de l'animation de l'agent */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-3 w-[2px] lg:left-[max(12px,calc(50%-536px))]">
-        <div
-          className="absolute inset-x-0 top-0 bg-gradient-to-b from-[rgb(75_151_243/0.1)] to-[rgb(120_190_255)] shadow-[0_0_12px_rgb(75_151_243)]"
-          style={{ height: `${p * 100}%` }}
-        />
-        <div
-          className="absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d6ecff] shadow-[0_0_24px_8px_rgb(120_180_255/0.45)]"
-          style={{ top: `${p * 100}%`, opacity: p > 0 && p < 1 ? 1 : 0 }}
-        />
-      </div>
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/40 bg-card">
+      <div data-fil="carte" className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/40 bg-card">
         <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-[#d52b1e]/25 blur-[110px]" />
         <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-20 size-80 rounded-full bg-primary/20 blur-[120px]" />
         <div aria-hidden className="noel-flocons pointer-events-none absolute inset-0" />
@@ -128,7 +117,7 @@ export function OffreNoel({ className }: { className?: string }) {
             </div>
           </div>
 
-          <div style={vis(0.4)} className="flex flex-col rounded-2xl border border-border bg-background/70 p-6 backdrop-blur-sm md:p-7">
+          <div style={vis(0.4)} data-fil="carte" className="flex flex-col rounded-2xl border border-border bg-background/70 p-6 backdrop-blur-sm md:p-7">
             <div className="flex items-end gap-3">
               <span className="text-5xl font-extrabold tracking-tight md:text-6xl"><Decode texte={eur(PRIX)} r={r(0.44)} /></span>
               <span className="mb-2 text-lg font-semibold text-muted-foreground line-through decoration-[#d52b1e] decoration-2">
@@ -158,6 +147,7 @@ export function OffreNoel({ className }: { className?: string }) {
             </ul>
 
             <a
+              data-fil="bouton"
               style={vis(0.8)}
               href="/rendez-vous?besoin=agent&offre=noel"
               className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-90"

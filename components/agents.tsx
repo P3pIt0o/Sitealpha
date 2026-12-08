@@ -124,6 +124,7 @@ export function Agents() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
+                data-fil="bouton"
                 href="/agents-ia"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-90"
               >
@@ -131,6 +132,7 @@ export function Agents() {
                 <ArrowRight className="size-4" aria-hidden />
               </a>
               <a
+                data-fil="bouton"
                 href="/rendez-vous?besoin=agent"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-border px-6 text-[15px] font-bold transition-colors hover:bg-secondary"
               >
