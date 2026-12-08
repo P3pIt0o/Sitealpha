@@ -260,21 +260,39 @@ export function AgentBuild() {
         })
       }
 
-      // les chiffres de l'agent : un par un, ils quittent le fil et filent à l'horizontale vers leur place
+      // les chiffres de l'agent s'allument à leur place, du bas vers le haut
       for (const p of particles) {
         const local = clamp((build - p.k * 0.95) / 0.05)
         if (local <= 0) continue
-        const e = ease(local)
-        const sy0 = dy + p.oy
-        // courbe : d'abord à l'horizontale à hauteur du départ, puis montée ou descente vers la place
-        const qx = (dx + p.x) / 2
-        const x = (1 - e) * (1 - e) * dx + 2 * (1 - e) * e * qx + e * e * p.x
-        const y = (1 - e) * (1 - e) * sy0 + 2 * (1 - e) * e * sy0 + e * e * p.y
         if (local < 1 && Math.random() < 0.3) p.d = Math.random() < 0.5 ? '0' : '1'
-        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : 0.45 + e * 0.4
+        let a = local >= 1 ? (p.glow ? 0.95 : 0.62) : 0.2 + local * 0.5
         a *= 1 - line * (p.glow ? 0.4 : 0.72)
         c.fillStyle = p.glow && local >= 1 ? `rgba(130,235,255,${a})` : `rgba(110,175,255,${a})`
-        c.fillText(p.d, x, y)
+        c.fillText(p.d, p.x, p.y)
+      }
+
+      // messagers : des chiffres isolés, bien espacés, quittent le fil un par un et filent vers la zone en construction
+      if (build > 0 && build < 1 && particles.length) {
+        const N = 9
+        c.font = `800 ${FS + 5}px ui-monospace, SFMono-Regular, Menlo, monospace`
+        for (let i = 0; i < N; i++) {
+          const cycle = t / 1100 + i / N
+          const f = cycle % 1
+          const n = Math.floor(cycle)
+          const cible = particles[Math.min(particles.length - 1, Math.floor(build * particles.length) + ((n * 97 + i * 31) % 120))]
+          const depY = dy + (((n * 53 + i * 17) % 9) - 4) * 9
+          const depX = lineX(depY, t)
+          const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2
+          const x = depX + (cible.x - depX) * e
+          const y = depY + (cible.y - depY) * e * e
+          const a = Math.sin(Math.PI * Math.min(1, f * 1.15))
+          c.shadowColor = '#78bfff'
+          c.shadowBlur = 10
+          c.fillStyle = `rgba(180,220,255,${0.9 * a})`
+          c.fillText((n + i) % 2 ? '1' : '0', x, y)
+          c.shadowBlur = 0
+        }
+        c.font = `700 ${FS}px ui-monospace, SFMono-Regular, Menlo, monospace`
       }
       if (running) raf = requestAnimationFrame(draw)
     }
