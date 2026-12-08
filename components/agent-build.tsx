@@ -406,6 +406,18 @@ export function AgentBuild() {
           <span className="mb-1 block text-xs font-bold text-emerald-400">Votre agent · en ligne</span>
           Bonjour. Je connais vos prestations et votre façon d&apos;écrire. Par quoi on commence ?
         </div>
+
+        {/* invitation à faire défiler, visible tant que la construction n'a pas commencé */}
+        <div
+          aria-hidden
+          className={cn(
+            'pointer-events-none absolute inset-x-0 bottom-[7svh] flex flex-col items-center gap-2 text-sm font-semibold text-blue-100/80 transition-opacity duration-500',
+            step === 0 && !ready && !reduced ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          Faites défiler : votre agent prend vie
+          <span className="scroll-hint block h-9 w-[2px] rounded-full bg-gradient-to-b from-primary to-transparent" />
+        </div>
       </div>
     </section>
   )
