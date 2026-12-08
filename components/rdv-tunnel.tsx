@@ -145,7 +145,7 @@ export function RdvTunnel({ besoinInitial }: { besoinInitial?: string }) {
         <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight md:text-5xl">Réservons votre appel</h1>
         {besoin.includes('Noël') && (
           <p className="mt-4 inline-flex rounded-full bg-[#d52b1e] px-4 py-1.5 text-sm font-bold text-white">
-            Offre de Noël : 1 490 € au lieu de 2 500 €, jusqu’au 31 décembre
+            Offre de Noël : 1 490 € au lieu de 2 490 €, jusqu’au 31 décembre
           </p>
         )}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">

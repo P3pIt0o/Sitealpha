@@ -6,10 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-// Offre de Noël : 1 490 € au lieu de 2 500 €, jusqu'au 31 décembre 2026 à 23 h 59 (heure de Genève).
+// Offre de Noël : 1 490 € au lieu de 2 490 €, jusqu'au 31 décembre 2026 à 23 h 59 (heure de Genève).
 const FIN = Date.parse('2026-12-31T23:59:59+01:00')
 const PRIX = 1490
-const PRIX_NORMAL = 2500
+const PRIX_NORMAL = 2490
 const INCLUS = [
   'Votre agent IA conçu pour votre métier',
   'Mise en place et réglages sur mesure',
