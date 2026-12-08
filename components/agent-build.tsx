@@ -299,9 +299,14 @@ export function AgentBuild() {
 
     layout()
     window.addEventListener('resize', layout)
+    // après chaque recalcul des positions (barre d'adresse du téléphone, épinglage), on replace le robot
+    ScrollTrigger.addEventListener('refresh', layout)
     if (reduced) {
       draw(0)
-      return () => window.removeEventListener('resize', layout)
+      return () => {
+        window.removeEventListener('resize', layout)
+        ScrollTrigger.removeEventListener('refresh', layout)
+      }
     }
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) {
@@ -318,6 +323,7 @@ export function AgentBuild() {
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('resize', layout)
+      ScrollTrigger.removeEventListener('refresh', layout)
     }
   }, [reduced])
 
@@ -344,6 +350,7 @@ export function AgentBuild() {
           viewBox={`0 0 ${BW} ${BH}`}
           className="pointer-events-none absolute"
           style={{
+            visibility: geo.w > 0 ? 'visible' : 'hidden',
             left: geo.cx - (BW / 2) * geo.s,
             top: geo.cy - (BH / 2) * geo.s,
             width: BW * geo.s,
