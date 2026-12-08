@@ -16,7 +16,7 @@ type Texte = { el: HTMLElement; t: string; cles: number[]; y: number; dernier: s
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (x: number) => 1 - Math.pow(1 - x, 3)
-const io = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)
+const ioEase = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)
 const bit = () => (Math.random() < 0.5 ? '0' : '1')
 const echap = (c: string) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c)
 
@@ -225,7 +225,7 @@ export function FilZone({ children }: { children: ReactNode }) {
         c.textBaseline = 'middle'
         c.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace'
         for (const q of o.pts) {
-          const lp = io(clamp((forme - q.k * 0.6) / 0.4))
+          const lp = ioEase(clamp((forme - q.k * 0.6) / 0.4))
           if (lp <= 0) continue
           if (lp < 1 && Math.random() < 0.25) q.d = bit()
           const gx = rz.left + o.x + q.x
