@@ -21,7 +21,7 @@ export function Hero() {
     <section
       id="top"
       onMouseMove={handleMove}
-      className="relative overflow-hidden px-5 pb-20 pt-36 md:pt-44"
+      className="relative overflow-hidden px-5 pb-12 pt-36 md:pb-16 md:pt-44"
     >
       {/* halo d'arrière-plan interactif */}
       <div
@@ -49,7 +49,7 @@ export function Hero() {
           className="hero-enter mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
           style={{ animationDelay: '0.15s' }}
         >
-          Création de sites internet à{' '}
+          Sites internet et agents IA à{' '}
           <span className="text-shimmer bg-gradient-to-r from-primary via-foreground to-primary bg-clip-text text-transparent">
             Genève
           </span>
@@ -59,9 +59,9 @@ export function Hero() {
           className="hero-enter mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
           style={{ animationDelay: '0.28s' }}
         >
-          SiteAlpha est une agence web à Genève spécialisée dans la création de
-          sites vitrines et e-commerce sur mesure. Du design au référencement
-          Google, je transforme vos idées en une présence digitale qui convertit.
+          Je crée des sites vitrines, des boutiques en ligne et des agents IA sur
+          mesure pour les PME et indépendants de Genève et de Suisse romande. Un
+          site qui vous amène des clients, un agent qui vous rend du temps.
         </p>
 
         <div
@@ -80,7 +80,7 @@ export function Hero() {
             variant="outline"
             icon={<ArrowUpRight className="size-4" />}
           >
-            Démarrer un projet
+            Réserver un appel
           </AnimatedButton>
         </div>
 
@@ -93,9 +93,9 @@ export function Hero() {
             label="Sur mesure"
           />
           <span aria-hidden className="hidden h-4 w-px bg-border sm:block" />
-          <Stat value="Next.js" label="Technologie moderne" />
+          <Stat value="Agents IA" label="Installés et suivis" />
           <span aria-hidden className="hidden h-4 w-px bg-border sm:block" />
-          <Stat value="SEO" label="Optimisé dès le départ" />
+          <Stat value="Google" label="Référencement dès le départ" />
         </div>
       </div>
     </section>

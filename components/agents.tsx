@@ -98,10 +98,11 @@ export function AgentSteps() {
 /** Section « Agents IA » de l'accueil. */
 export function Agents() {
   return (
-    <section id="agents" aria-labelledby="agents-title" className="relative overflow-hidden px-5 py-24 md:py-32">
+    <section id="agents" aria-labelledby="agents-title" className="relative overflow-hidden px-5 pb-24 pt-12 md:pb-32 md:pt-20">
+      {/* halo adouci : il démarre bien sous le haut de la section, pour ne pas laisser de cassure avec le haut de page */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-48 top-10 -z-10 h-[460px] w-[620px] rounded-full bg-primary/15 blur-[120px]"
+        className="pointer-events-none absolute -right-48 top-[280px] -z-10 h-[420px] w-[560px] rounded-full bg-primary/10 blur-[120px]"
       />
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
