@@ -76,7 +76,7 @@ export function Hero() {
             Voir mes projets
           </AnimatedButton>
           <AnimatedButton
-            href="#contact"
+            href="/rendez-vous?besoin=site"
             variant="outline"
             icon={<ArrowUpRight className="size-4" />}
           >

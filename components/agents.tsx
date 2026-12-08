@@ -130,7 +130,7 @@ export function Agents() {
                 <ArrowRight className="size-4" aria-hidden />
               </a>
               <a
-                href="#contact"
+                href="/rendez-vous?besoin=agent"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-border px-6 text-[15px] font-bold transition-colors hover:bg-secondary"
               >
                 Parler de mon agent

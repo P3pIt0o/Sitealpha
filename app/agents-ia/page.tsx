@@ -129,7 +129,7 @@ export default function AgentsIaPage() {
               </p>
               <div className="hero-enter mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.24s' }}>
                 <a
-                  href="/#contact"
+                  href="/rendez-vous?besoin=agent"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   Réserver un appel de 30 minutes
@@ -297,7 +297,7 @@ export default function AgentsIaPage() {
               charge chez vous.
             </p>
             <a
-              href="/#contact"
+              href="/rendez-vous?besoin=agent"
               className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Parler de mon agent

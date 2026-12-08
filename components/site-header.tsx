@@ -57,7 +57,7 @@ export function SiteHeader() {
         </nav>
 
         <a
-          href="/#contact"
+          href="/rendez-vous"
           className="hidden items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform duration-300 hover:scale-[1.03] md:inline-flex"
         >
           Me contacter
@@ -88,7 +88,7 @@ export function SiteHeader() {
               </a>
             ))}
             <a
-              href="/#contact"
+              href="/rendez-vous"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background"
             >
