@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    { url: `${SITE_URL}/concours`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/rendez-vous`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     {
       url: `${SITE_URL}/blog`,
